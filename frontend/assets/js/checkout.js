@@ -263,130 +263,99 @@ async function loadAddress() {
         </p>
     `;
 
-    navigator.geolocation.getCurrentPosition(
-      
-        async (position) => {
 
-            try {
+navigator.geolocation.getCurrentPosition(
 
-                const lat = position.coords.latitude;
-                const lon = position.coords.longitude;
+    async (position) => {
 
-                const response = await fetch(
-                    `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`
-                );
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
 
-                if (!response.ok) {
-                    throw new Error("Address lookup failed");
-                }
+        console.log("GPS Coordinates:", lat, lon);
+
+        let city = "Current Location";
+
+        // Reverse geocoding is optional
+        try {
+
+            const response = await fetch(
+                `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`
+            );
+
+            if (response.ok) {
 
                 const data = await response.json();
                 const a = data.address || {};
 
-                const city =
+                city =
                     a.city ||
                     a.town ||
                     a.village ||
                     a.suburb ||
                     a.county ||
-                    "Unknown";
-
-                // Use existing location validation
-                await checkDeliveryArea(lat, lon, city);
-
-                const status =
-                    document.getElementById("checkout-location-status");
-
-                if (status) {
-                    status.textContent =
-                        "📍 Current location: " + city;
-                }
-
-            } catch (error) {
-
-                console.error("Checkout Location Error:", error);
-
-                const status =
-                    document.getElementById("checkout-location-status");
-
-                if (status) {
-                    status.textContent =
-                        "Unable to detect location. Please select location.";
-                }
+                    "Current Location";
             }
-        },
 
+        } catch (error) {
 
-async (position) => {
-
-    const lat = position.coords.latitude;
-    const lon = position.coords.longitude;
-
-    console.log("GPS Coordinates:", lat, lon);
-
-    let city = "Current Location";
-
-    // Address lookup (optional)
-    try {
-
-        const response = await fetch(
-            `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`
-        );
-
-        if (response.ok) {
-
-            const data = await response.json();
-            const a = data.address || {};
-
-            city =
-                a.city ||
-                a.town ||
-                a.village ||
-                a.suburb ||
-                a.county ||
-                "Current Location";
+            console.warn("Address lookup failed:", error);
         }
 
-    } catch (error) {
+        // Validate delivery area
+        try {
 
-        console.warn("Address lookup failed:", error);
-    }
+            const available = await checkDeliveryArea(
+                lat,
+                lon,
+                city
+            );
 
-    // Check delivery area
-    const available = await checkDeliveryArea(lat, lon, city);
-
-    const status = document.getElementById(
-        "checkout-location-status"
-    );
-
-    if (status) {
-        status.textContent = available
-            ? "📍 Location verified: " + city
-            : "🚫 Delivery unavailable at this location.";
-    }
-
-},
-
-        (error) => {
-
-            console.error("GPS Error:", error);
-
-            const status =
-                document.getElementById("checkout-location-status");
+            const status = document.getElementById(
+                "checkout-location-status"
+            );
 
             if (status) {
-                status.textContent =
-                    "Location permission needed. Please select location.";
+                status.textContent = available
+                    ? "📍 Location verified: " + city
+                    : "🚫 Delivery unavailable at this location.";
             }
-        },
 
-        {
-            enableHighAccuracy: true,
-            timeout: 10000,
-            maximumAge: 0
+        } catch (error) {
+
+            console.error("Delivery Check Error:", error);
+
+            const status = document.getElementById(
+                "checkout-location-status"
+            );
+
+            if (status) {
+                status.textContent = "Unable to verify delivery location.";
+            }
         }
-    );
-}
+    },
+
+    (error) => {
+
+        console.error("GPS Error:", error);
+
+        const status = document.getElementById(
+            "checkout-location-status"
+        );
+
+        if (status) {
+            status.textContent =
+                "Location permission needed. Please allow location access.";
+        }
+    },
+
+    {
+        enableHighAccuracy: true,
+        timeout: 15000,
+        maximumAge: 0
+    }
+
+);
+
 
 
 // ==========================================
