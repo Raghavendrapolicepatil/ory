@@ -265,7 +265,42 @@ async function loadAddress() {
 
     navigator.geolocation.getCurrentPosition(
       
-       position) =
+        async (position) => {
+
+            try {
+
+                const lat = position.coords.latitude;
+                const lon = position.coords.longitude;
+
+                const response = await fetch(
+                    `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`
+                );
+
+                if (!response.ok) {
+                    throw new Error("Address lookup failed");
+                }
+
+                const data = await response.json();
+                const a = data.address || {};
+
+                const city =
+                    a.city ||
+                    a.town ||
+                    a.village ||
+                    a.suburb ||
+                    a.county ||
+                    "Unknown";
+
+                // Use existing location validation
+                await checkDeliveryArea(lat, lon, city);
+
+                const status =
+                    document.getElementById("checkout-location-status");
+
+                if (status) {
+                    status.textContent =
+                        "📍 Current location: " + city;
+                }
 
             } catch (error) {
 
@@ -279,7 +314,58 @@ async function loadAddress() {
                         "Unable to detect location. Please select location.";
                 }
             }
-        
+        },
+
+
+async (position) => {
+
+    const lat = position.coords.latitude;
+    const lon = position.coords.longitude;
+
+    console.log("GPS Coordinates:", lat, lon);
+
+    let city = "Current Location";
+
+    // Address lookup (optional)
+    try {
+
+        const response = await fetch(
+            `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`
+        );
+
+        if (response.ok) {
+
+            const data = await response.json();
+            const a = data.address || {};
+
+            city =
+                a.city ||
+                a.town ||
+                a.village ||
+                a.suburb ||
+                a.county ||
+                "Current Location";
+        }
+
+    } catch (error) {
+
+        console.warn("Address lookup failed:", error);
+    }
+
+    // Check delivery area
+    const available = await checkDeliveryArea(lat, lon, city);
+
+    const status = document.getElementById(
+        "checkout-location-status"
+    );
+
+    if (status) {
+        status.textContent = available
+            ? "📍 Location verified: " + city
+            : "🚫 Delivery unavailable at this location.";
+    }
+
+},
 
         (error) => {
 
