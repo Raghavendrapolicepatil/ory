@@ -203,9 +203,6 @@ const footerTotal = document.getElementById("footer-total");
 
 const placeOrderBtn = document.getElementById("place-order");
 
-// ==========================================
-// Load Address
-// ==========================================
 
 // ==========================================
 // LOAD ADDRESS + AUTO LOCATION
@@ -237,6 +234,7 @@ async function loadAddress() {
         `;
     }
 
+  
     // Check saved GPS location
     const savedLocation =
         JSON.parse(localStorage.getItem("userLocation"));
@@ -246,8 +244,19 @@ async function loadAddress() {
         typeof savedLocation.latitude === "number" &&
         typeof savedLocation.longitude === "number"
     ) {
+
+        const status = document.createElement("p");
+
+        status.textContent =
+            savedLocation.deliveryAvailable
+                ? "📍 Location verified: " + savedLocation.city
+                : "🚫 Delivery unavailable at this location.";
+
+        addressBox.appendChild(status);
+
         return;
     }
+
 
     // No saved location: detect current location
     if (!navigator.geolocation) {
