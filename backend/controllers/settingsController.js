@@ -26,7 +26,7 @@ const getSettings = async (req, res) => {
 
                 freeDeliveryAbove: 0,
 
-                minimumOrder: 99,
+                minimumOrder: 0,
 
                 platformFee: 0,
 
