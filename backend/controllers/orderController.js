@@ -26,6 +26,12 @@ const user = req.user._id;
 const minimumOrder = 99;
 const orderTotal = Number(totalAmount);
 
+console.log("MINIMUM ORDER CHECK:", {
+    receivedTotal: totalAmount,
+    calculatedOrderTotal: orderTotal,
+    minimumOrder: minimumOrder
+});
+
 if (
     !Number.isFinite(orderTotal) ||
     orderTotal < minimumOrder
