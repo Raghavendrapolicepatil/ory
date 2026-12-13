@@ -165,7 +165,7 @@ async function loadStoreSettings() {
 
         const settings = await response.json();
 
-        MINIMUM_ORDER = Number(settings.minimumOrder ?? 99);
+        MINIMUM_ORDER = Number(settings.minimumOrder) || 99;
 
         // Always Free Delivery
         FREE_DELIVERY_LIMIT = 0;
