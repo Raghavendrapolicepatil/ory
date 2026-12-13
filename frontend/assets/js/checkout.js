@@ -136,12 +136,51 @@ function showToast(message) {
 // Settings
 // ==========================================
 
-const FREE_DELIVERY_LIMIT = 0;
+// ==========================================
+// Orymart Settings
+// ==========================================
 
-const DELIVERY = (cartTotal) =>
-    cartTotal >= FREE_DELIVERY_LIMIT ? 0 : 20;
+let MINIMUM_ORDER = 99;
+let FREE_DELIVERY_LIMIT = 0;
+let DELIVERY_CHARGE = 0;
+let PLATFORM = 0;
 
-const PLATFORM = 0;
+const DELIVERY = () => 0;
+
+// ==========================================
+// Load Store Settings
+// ==========================================
+
+async function loadStoreSettings() {
+
+    try {
+
+        const response = await fetch(
+            "https://snackible-backend.onrender.com/api/settings"
+        );
+
+        if (!response.ok) {
+            throw new Error("Settings load failed");
+        }
+
+        const settings = await response.json();
+
+        MINIMUM_ORDER = Number(settings.minimumOrder ?? 99);
+
+        // Always Free Delivery
+        FREE_DELIVERY_LIMIT = 0;
+        DELIVERY_CHARGE = 0;
+        PLATFORM = 0;
+
+        loadCheckout();
+
+    } catch (error) {
+
+        console.error("Settings Error:", error);
+
+    }
+
+}
 
 // ==========================================
 // Elements
@@ -744,5 +783,5 @@ window.location.href = "order-success.html";
 });
 
 //=======================
-loadAddress(); 
-loadCheckout();
+loadAddress();
+loadStoreSettings();
