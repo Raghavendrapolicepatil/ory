@@ -16,7 +16,7 @@ const variantSchema = new mongoose.Schema({
 
     stock: {
         type: Number,
-        default: 0
+        default: 99
     },
 
     image: {
@@ -110,7 +110,7 @@ extraDetails: {
 
     reviewCount: {
         type: Number,
-        default: 0
+        default: 99
     },
 
     // Seller
