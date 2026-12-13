@@ -576,6 +576,25 @@ placeOrderBtn.addEventListener("click", async () => {
             return;
         }
 
+// ==========================================
+// MINIMUM ORDER VALIDATION
+// ==========================================
+
+const cartTotal = cart.reduce((sum, item) => {
+    return sum + (Number(item.price) * Number(item.qty));
+}, 0);
+
+if (cart.length > 0 && cartTotal < MINIMUM_ORDER) {
+
+    const remaining = MINIMUM_ORDER - cartTotal;
+
+    alert(
+        `Minimum order is ₹${MINIMUM_ORDER}. Please add ₹${remaining.toFixed(2)} more.`
+    );
+
+    return;
+}
+
         // ==========================================
 // CHECK ORYMART DELIVERY AREA
 // ==========================================
