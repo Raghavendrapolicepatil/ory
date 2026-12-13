@@ -347,7 +347,6 @@ navigator.geolocation.getCurrentPosition(
                 "Location permission needed. Please allow location access.";
         }
     },
-
     {
         enableHighAccuracy: true,
         timeout: 15000,
@@ -355,6 +354,8 @@ navigator.geolocation.getCurrentPosition(
     }
 
 );
+
+} // CLOSE loadAddress FUNCTION
 
 
 
