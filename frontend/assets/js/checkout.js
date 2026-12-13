@@ -581,16 +581,19 @@ placeOrderBtn.addEventListener("click", async () => {
 // MINIMUM ORDER VALIDATION
 // ==========================================
 
+// Minimum Order Validation
+
 const cartTotal = cart.reduce((sum, item) => {
     return sum + (Number(item.price) * Number(item.qty));
 }, 0);
 
+console.log("Minimum Order:", MINIMUM_ORDER);
+console.log("Cart Total:", cartTotal);
+
 if (cart.length > 0 && cartTotal < MINIMUM_ORDER) {
 
-    const remaining = MINIMUM_ORDER - cartTotal;
-
     alert(
-        `Minimum order is ₹${MINIMUM_ORDER}. Please add ₹${remaining.toFixed(2)} more.`
+        `Minimum order is ₹${MINIMUM_ORDER}. Please add ₹${(MINIMUM_ORDER - cartTotal).toFixed(2)} more.`
     );
 
     return;
