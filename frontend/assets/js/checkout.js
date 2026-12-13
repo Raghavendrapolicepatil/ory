@@ -158,8 +158,7 @@ async function loadStoreSettings() {
         const response = await fetch(
             "https://snackible-backend.onrender.com/api/settings"
         );
-console.log("Minimum Order:", MINIMUM_ORDER);
-console.log("Cart Total:", cartTotal);
+
         if (!response.ok) {
             throw new Error("Settings load failed");
         }
@@ -180,6 +179,8 @@ console.log("Cart Total:", cartTotal);
         console.error("Settings Error:", error);
 
     }
+
+}
 
 }
 
