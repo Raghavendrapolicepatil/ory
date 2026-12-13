@@ -182,7 +182,6 @@ async function loadStoreSettings() {
 
 }
 
-}
 
 // ==========================================
 // Elements
