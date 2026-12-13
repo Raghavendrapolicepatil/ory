@@ -19,6 +19,22 @@ const {
 
 const user = req.user._id;
 
+// ==========================================
+// MINIMUM ORDER VALIDATION
+// ==========================================
+
+const minimumOrder = 99;
+const orderTotal = Number(totalAmount);
+
+if (
+    !Number.isFinite(orderTotal) ||
+    orderTotal < minimumOrder
+) {
+    return res.status(400).json({
+        message: "Minimum order amount is ₹99. Please add more products."
+    });
+}
+
         // ==========================
         // CHECK DELIVERY LOCATION
         // ==========================
