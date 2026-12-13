@@ -205,6 +205,87 @@ const placeOrderBtn = document.getElementById("place-order");
 
 
 // ==========================================
+// CHECK ORYMART DELIVERY AREA
+// ==========================================
+
+async function checkDeliveryArea(lat, lon, city) {
+
+    try {
+
+        const response = await fetch(
+            "https://snackible-backend.onrender.com/api/settings"
+        );
+
+        if (!response.ok) {
+            throw new Error("Delivery settings failed");
+        }
+
+        const settings = await response.json();
+
+        if (settings.deliveryEnabled === false) {
+            return false;
+        }
+
+        const storeLat = Number(settings.storeLatitude);
+        const storeLon = Number(settings.storeLongitude);
+        const radius = Number(settings.deliveryRadius);
+
+        if (
+            !Number.isFinite(storeLat) ||
+            !Number.isFinite(storeLon) ||
+            !Number.isFinite(radius) ||
+            radius <= 0
+        ) {
+            throw new Error("Invalid delivery settings");
+        }
+
+        const R = 6371;
+
+        const dLat = (storeLat - lat) * Math.PI / 180;
+        const dLon = (storeLon - lon) * Math.PI / 180;
+
+        const a =
+            Math.sin(dLat / 2) ** 2 +
+            Math.cos(lat * Math.PI / 180) *
+            Math.cos(storeLat * Math.PI / 180) *
+            Math.sin(dLon / 2) ** 2;
+
+        const distance =
+            2 * R * Math.atan2(
+                Math.sqrt(a),
+                Math.sqrt(1 - a)
+            );
+
+        const available = distance <= radius;
+
+        const userLocation = {
+            city: city,
+            latitude: lat,
+            longitude: lon,
+            distance: Number(distance.toFixed(2)),
+            deliveryAvailable: available
+        };
+
+        localStorage.setItem(
+            "userLocation",
+            JSON.stringify(userLocation)
+        );
+
+        localStorage.setItem("userCity", city);
+
+        console.log("Checkout Delivery Check:", userLocation);
+
+        return available;
+
+    } catch (error) {
+
+        console.error("Delivery Check Error:", error);
+        throw error;
+    }
+}
+
+
+// ==========================================
 // LOAD ADDRESS + AUTO LOCATION
 // ==========================================
 
