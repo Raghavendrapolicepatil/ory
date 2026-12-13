@@ -207,46 +207,135 @@ const placeOrderBtn = document.getElementById("place-order");
 // Load Address
 // ==========================================
 
-function loadAddress() {
+// ==========================================
+// LOAD ADDRESS + AUTO LOCATION
+// ==========================================
+
+async function loadAddress() {
 
     const addresses =
         JSON.parse(localStorage.getItem("addresses")) || [];
 
-    if (addresses.length === 0) {
+    // Show saved delivery address
+    if (addresses.length > 0) {
+
+        const address = addresses[0];
 
         addressBox.innerHTML = `
-
-        <p>No Address Selected</p>
-
+            <strong>${address.name}</strong>
+            <p>
+                ${address.house || ""},
+                ${address.street || ""},
+                ${address.city || ""}
+                - ${address.pincode || ""}
+            </p>
+            <small>${address.mobile || ""}</small>
         `;
-
-        return;
-
+    } else {
+        addressBox.innerHTML = `
+            <p>No Address Selected</p>
+        `;
     }
 
-    const address = addresses[0];
+    // Check saved GPS location
+    const savedLocation =
+        JSON.parse(localStorage.getItem("userLocation"));
 
-    addressBox.innerHTML = `
+    if (
+        savedLocation &&
+        typeof savedLocation.latitude === "number" &&
+        typeof savedLocation.longitude === "number"
+    ) {
+        return;
+    }
 
-        <strong>${address.name}</strong>
+    // No saved location: detect current location
+    if (!navigator.geolocation) {
+        addressBox.innerHTML += `
+            <p>📍 Location not supported. Please select location.</p>
+        `;
+        return;
+    }
 
-        <p>
-
-            ${address.house},
-
-            ${address.street},
-
-            ${address.city}
-
-            - ${address.pincode}
-
+    addressBox.innerHTML += `
+        <p id="checkout-location-status">
+            📍 Detecting your current location...
         </p>
-
-        <small>${address.mobile}</small>
-
     `;
 
+    navigator.geolocation.getCurrentPosition(
+        async (position) => {
+
+            try {
+
+                const lat = position.coords.latitude;
+                const lon = position.coords.longitude;
+
+                const response = await fetch(
+                    `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`
+                );
+
+                if (!response.ok) {
+                    throw new Error("Address lookup failed");
+                }
+
+                const data = await response.json();
+                const a = data.address || {};
+
+                const city =
+                    a.city ||
+                    a.town ||
+                    a.village ||
+                    a.suburb ||
+                    a.county ||
+                    "Unknown";
+
+                // Use existing location validation
+                await checkDeliveryArea(lat, lon, city);
+
+                const status =
+                    document.getElementById("checkout-location-status");
+
+                if (status) {
+                    status.textContent =
+                        "📍 Current location: " + city;
+                }
+
+            } catch (error) {
+
+                console.error("Checkout Location Error:", error);
+
+                const status =
+                    document.getElementById("checkout-location-status");
+
+                if (status) {
+                    status.textContent =
+                        "Unable to detect location. Please select location.";
+                }
+            }
+        },
+
+        (error) => {
+
+            console.error("GPS Error:", error);
+
+            const status =
+                document.getElementById("checkout-location-status");
+
+            if (status) {
+                status.textContent =
+                    "Location permission needed. Please select location.";
+            }
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 10000,
+            maximumAge: 0
+        }
+    );
 }
+
 
 // ==========================================
 // Load Checkout
