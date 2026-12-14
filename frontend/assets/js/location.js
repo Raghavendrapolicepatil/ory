@@ -401,3 +401,8 @@ locationText.addEventListener(
     "click",
     getUserLocation
 );
+
+// Auto detect location every 5 seconds
+setInterval(() => {
+    getUserLocation();
+}, 5000);
