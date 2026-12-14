@@ -317,6 +317,25 @@ if (
 
 }
 
+        } catch (error) {
+
+            console.error(
+                "Verify OTP Error:",
+                error
+            );
+
+            alert(
+                "Unable to verify OTP. Please try again."
+            );
+
+            verifyOtpBtn.disabled = false;
+
+            verifyOtpBtn.textContent = "Verify";
+
+        }
+
+    }
+);
 
 // ==========================================
 // Resend OTP
