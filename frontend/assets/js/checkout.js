@@ -1012,9 +1012,8 @@ console.log("Status:", response.status);
 
 if (!response.ok) {
 
-    alert(
-        data.message ||
-        "Order Failed"
+    showToast(
+        data.message || "Order Failed"
     );
 
     return;
@@ -1031,11 +1030,11 @@ window.location.href = "order-success.html";
 
 
 
-    } catch (err) {
+   } catch (err) {
 
     console.error(err);
 
-    alert(err.message);
+    showToast(err.message || "Something went wrong");
 
 }
 
