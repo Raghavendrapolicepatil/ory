@@ -42,6 +42,47 @@ const otpSection =
 
 const otpInput =
     document.getElementById("otp");
+    // ==========================================
+// OTP FOUR BOXES FUNCTIONALITY
+// ==========================================
+
+const otpSlots = document.querySelectorAll(".otp-slot");
+const otpWrapper = document.getElementById("otpBox");
+
+function updateOtpSlots() {
+
+    const value = otpInput.value.replace(/\D/g, "").slice(0, 4);
+
+    otpInput.value = value;
+
+    otpSlots.forEach((slot, index) => {
+
+        slot.textContent = value[index] ? "•" : "";
+
+        slot.classList.toggle(
+            "filled",
+            index < value.length
+        );
+
+        slot.classList.remove("active");
+
+    });
+
+    const activeIndex = Math.min(value.length, 3);
+
+    if (otpSlots[activeIndex]) {
+        otpSlots[activeIndex].classList.add("active");
+    }
+
+}
+
+otpInput.addEventListener("input", updateOtpSlots);
+
+otpWrapper.addEventListener("click", () => {
+    otpInput.focus();
+});
+
+otpInput.addEventListener("focus", updateOtpSlots);
 
 const verifyOtpBtn =
     document.getElementById("verifyOtpBtn");
@@ -442,6 +483,9 @@ if (resendOtpBtn) {
 
 
                 otpInput.value = "";
+                otpInput.dispatchEvent(
+    new Event("input", { bubbles: true })
+);
 
                 otpInput.focus();
 
@@ -532,7 +576,11 @@ async function startOTPListener() {
 
         // Fill OTP automatically
         otpInput.value =
-            credential.code;
+    credential.code.replace(/\D/g, "").slice(0, 4);
+
+otpInput.dispatchEvent(
+    new Event("input", { bubbles: true })
+);
 
 
         // Automatically verify
