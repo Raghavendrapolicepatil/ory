@@ -826,8 +826,7 @@ console.log("Cart Total:", cartTotal);
 
 if (cart.length > 0 && cartTotal < MINIMUM_ORDER) {
 
-    const remaining =
-        (MINIMUM_ORDER - cartTotal).toFixed(2);
+    const remaining = (MINIMUM_ORDER - cartTotal).toFixed(2);
 
     showToast(
         `Minimum order ₹${MINIMUM_ORDER} hai. ₹${remaining} aur products add karein.`
