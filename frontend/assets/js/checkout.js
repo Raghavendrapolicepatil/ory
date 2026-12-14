@@ -810,9 +810,23 @@ console.log("Cart Total:", cartTotal);
 
 if (cart.length > 0 && cartTotal < MINIMUM_ORDER) {
 
-    alert(
-        `Minimum order is ₹${MINIMUM_ORDER}. Please add ₹${(MINIMUM_ORDER - cartTotal).toFixed(2)} more.`
-    );
+    const remaining = (MINIMUM_ORDER - cartTotal).toFixed(2);
+
+   function showToast(message) {
+
+    const toast = document.getElementById("toast");
+
+    if (!toast) return;
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(window.toastTimer);
+
+    window.toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3000);
+}
 
     return;
 }
