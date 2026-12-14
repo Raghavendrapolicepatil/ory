@@ -180,7 +180,7 @@ async function loadStoreSettings() {
 
         const settings = await response.json();
 
-        MINIMUM_ORDER = Number(settings.minimumOrder) || 99;
+       MINIMUM_ORDER = 99;
 
         // Always Free Delivery
         FREE_DELIVERY_LIMIT = 0;
@@ -947,12 +947,7 @@ alert("✅ Print order placed successfully!");
             const finalTotal =
                 total + deliveryCharge + PLATFORM;
 
-                if (cartTotal < 99) {
-    const remaining = (99 - cartTotal).toFixed(2);
-
-    showToast(`Minimum order ₹99 hai. ₹${remaining} aur add karein.`);
-    return;
-}
+ 
 
 console.log("Going to place order...");
 
@@ -1018,14 +1013,10 @@ const data = await response.json();
 
 console.log("Status:", response.status);
 console.log("Backend Error:", data);
+
 if (!response.ok) {
-
-    showToast(
-        data.message || "Order Failed"
-    );
-
+    alert(data.message || "Order Failed");
     return;
-
 }
 
 localStorage.removeItem("cart");
