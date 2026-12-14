@@ -579,3 +579,41 @@
 
 }
 
+
+/* ==========================================
+   LOGIN PAGE FULL WIDTH FIX
+========================================== */
+
+html,
+body.login-page {
+    width: 100%;
+    min-height: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden !important;
+    background: #f7f8fa !important;
+    box-sizing: border-box;
+}
+
+body.login-page .app {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #f7f8fa !important;
+    box-sizing: border-box;
+}
+
+body.login-page .login-container {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    box-sizing: border-box;
+}
+
+body.login-page *,
+body.login-page *::before,
+body.login-page *::after {
+    box-sizing: border-box;
+}
