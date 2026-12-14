@@ -1008,7 +1008,7 @@ const response = await fetch(
 const data = await response.json();
 
 console.log("Status:", response.status);
-
+console.log("Backend Error:", data);
 if (!response.ok) {
 
     showToast(
