@@ -813,24 +813,29 @@ if (addresses.length === 0) {
 // ==========================================
 // MINIMUM ORDER VALIDATION
 // ==========================================
-console.log("MINIMUM CHECK STARTED");
+// ==========================================
+// MINIMUM ORDER VALIDATION
+// ==========================================
+
+const cartTotal = cart.reduce((sum, item) => {
+    return sum + (Number(item.price) * Number(item.qty));
+}, 0);
+
+console.log("Minimum Order:", 99);
+console.log("Cart Total:", cartTotal);
 
 if (cart.length > 0 && cartTotal < 99) {
 
-    console.log("MINIMUM CONDITION TRUE");
-
     const remaining = (99 - cartTotal).toFixed(2);
 
-    window.alert(
+    alert(
         `Minimum order ₹99 hai. ₹${remaining} aur products add karein.`
     );
-
-    console.log("MINIMUM ALERT FINISHED");
 
     return;
 }
 
-console.log("MINIMUM CONDITION PASSED");
+console.log("Minimum Order Validation Passed");
         // ==========================================
 // CHECK ORYMART DELIVERY AREA
 // ==========================================
