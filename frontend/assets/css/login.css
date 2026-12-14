@@ -695,3 +695,41 @@ body {
         height: 56px;
     }
 }
+
+/* ==========================================
+   FIX LOGIN PAGE SIDE WHITE SPACE
+========================================== */
+
+html,
+body {
+    margin: 0 !important;
+    padding: 0 !important;
+
+    width: 100% !important;
+    min-height: 100vh;
+
+    overflow-x: hidden !important;
+
+    background: #f7f8fa !important;
+}
+
+.app {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    overflow-x: hidden !important;
+    background: #f7f8fa !important;
+}
+
+.login-container {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 100vh;
+
+    margin: 0 !important;
+    box-sizing: border-box;
+}
