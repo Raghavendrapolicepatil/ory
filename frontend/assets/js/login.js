@@ -59,6 +59,36 @@ const API_URL =
 
 
 // ==========================================
+// OryMart Toast Notification
+// ==========================================
+
+function showToast(message, type = "success") {
+
+    let toast = document.getElementById("oryToast");
+
+    if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "oryToast";
+        document.body.appendChild(toast);
+    }
+
+    toast.className = `ory-toast ${type}`;
+    toast.textContent = message;
+
+    // Show toast
+    requestAnimationFrame(() => {
+        toast.classList.add("show");
+    });
+
+    // Hide after 3 seconds
+    clearTimeout(window.oryToastTimer);
+
+    window.oryToastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3000);
+}
+
+// ==========================================
 // Send OTP
 // ==========================================
 
@@ -154,9 +184,7 @@ loginForm.addEventListener(
             otpInput.focus();
 
 
-            alert(
-                "OTP sent successfully 📱"
-            );
+            showToast("OTP sent successfully 📱");
 
 
             // Automatic OTP detection
@@ -418,9 +446,7 @@ if (resendOtpBtn) {
                 otpInput.focus();
 
 
-                alert(
-                    "New OTP sent successfully 📱"
-                );
+               showToast("New OTP sent successfully 📱");
 
 
                 startOTPListener();
