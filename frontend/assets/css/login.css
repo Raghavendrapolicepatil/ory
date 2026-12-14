@@ -439,3 +439,49 @@
     }
 
 }
+
+/* ==========================================
+   OryMart Toast Notification
+========================================== */
+
+.ory-toast {
+    position: fixed;
+    top: 25px;
+    left: 50%;
+    transform: translate(-50%, -20px);
+
+    background: #222;
+    color: #fff;
+
+    padding: 13px 22px;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    opacity: 0;
+    visibility: hidden;
+
+    z-index: 99999;
+
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.18);
+
+    width: max-content;
+    max-width: 90%;
+    text-align: center;
+}
+
+.ory-toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+.ory-toast.success {
+    background: #168548;
+}
+
+.ory-toast.error {
+    background: #dc3545;
+}
