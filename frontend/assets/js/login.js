@@ -165,6 +165,8 @@ loginForm.addEventListener(
 
 
         try {
+// Start Web OTP listener BEFORE sending SMS
+startOTPListener();
 
             const response =
                 await fetch(
@@ -228,8 +230,6 @@ loginForm.addEventListener(
             showToast("OTP sent successfully 📱");
 
 
-            // Automatic OTP detection
-            startOTPListener();
 
         }
 
