@@ -620,7 +620,20 @@ form.addEventListener(
         }
 
 
-        saveAddresses();
+saveAddresses();
+
+const returnToCheckout =
+    sessionStorage.getItem("returnToCheckout") === "true" ||
+    new URLSearchParams(window.location.search)
+        .get("redirect") === "checkout.html";
+
+if (returnToCheckout) {
+
+    sessionStorage.removeItem("returnToCheckout");
+
+    window.location.href = "checkout.html";
+    return;
+}
 
 popup.classList.remove("active");
 
@@ -629,6 +642,7 @@ resetForm();
 editingIndex = null;
 
 renderAddresses();
+
 
 // Redirect to checkout if opened from checkout page
 const redirect = new URLSearchParams(

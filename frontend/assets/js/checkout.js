@@ -211,7 +211,7 @@ function updateCheckoutAction() {
 
     const addresses =
         JSON.parse(localStorage.getItem("addresses")) || [];
-updateCheckoutAction();
+
     if (addresses.length === 0) {
         placeOrderBtn.textContent = "Add Address";
     } else {
@@ -307,7 +307,7 @@ async function loadAddress() {
 
     const addresses =
         JSON.parse(localStorage.getItem("addresses")) || [];
-
+updateCheckoutAction();
     // Show saved delivery address
     if (addresses.length > 0) {
 
@@ -760,7 +760,9 @@ placeOrderBtn.addEventListener("click", async () => {
 
 if (addresses.length === 0) {
 
-    window.location.href = "address.html";
+    sessionStorage.setItem("returnToCheckout", "true");
+
+    window.location.href = "address.html?redirect=checkout.html";
     return;
 }
 
