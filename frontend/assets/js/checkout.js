@@ -115,11 +115,10 @@ document.addEventListener(
 // Orymart Checkout
 // ==========================================
 function showToast(message) {
-
     const toast = document.getElementById("toast");
 
     if (!toast) {
-        console.error("Toast element not found!");
+        console.error("Toast element #toast not found!");
         return;
     }
 
@@ -134,7 +133,7 @@ function showToast(message) {
         background: "#222",
         color: "#fff",
         padding: "14px 20px",
-        borderRadius: "12px",
+        borderRadius: "10px",
         fontSize: "14px",
         zIndex: "999999",
         width: "max-content",
