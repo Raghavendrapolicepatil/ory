@@ -118,19 +118,35 @@ function showToast(message) {
 
     const toast = document.getElementById("toast");
 
-    console.log("Toast element:", toast);
-
     if (!toast) {
-        alert(message);
+        console.error("Toast element not found!");
         return;
     }
 
     toast.textContent = message;
-    toast.style.display = "block";
 
-    setTimeout(() => {
+    Object.assign(toast.style, {
+        display: "block",
+        position: "fixed",
+        bottom: "100px",
+        left: "50%",
+        transform: "translateX(-50%)",
+        background: "#222",
+        color: "#fff",
+        padding: "14px 20px",
+        borderRadius: "12px",
+        fontSize: "14px",
+        zIndex: "999999",
+        width: "max-content",
+        maxWidth: "90%",
+        textAlign: "center"
+    });
+
+    clearTimeout(window.toastTimer);
+
+    window.toastTimer = setTimeout(() => {
         toast.style.display = "none";
-    }, 2500);
+    }, 3000);
 }
 // ==========================================
 // Settings
@@ -810,23 +826,12 @@ console.log("Cart Total:", cartTotal);
 
 if (cart.length > 0 && cartTotal < MINIMUM_ORDER) {
 
-    const remaining = (MINIMUM_ORDER - cartTotal).toFixed(2);
+    const remaining =
+        (MINIMUM_ORDER - cartTotal).toFixed(2);
 
-   function showToast(message) {
-
-    const toast = document.getElementById("toast");
-
-    if (!toast) return;
-
-    toast.textContent = message;
-    toast.classList.add("show");
-
-    clearTimeout(window.toastTimer);
-
-    window.toastTimer = setTimeout(() => {
-        toast.classList.remove("show");
-    }, 3000);
-}
+    showToast(
+        `Minimum order ₹${MINIMUM_ORDER} hai. ₹${remaining} aur products add karein.`
+    );
 
     return;
 }
