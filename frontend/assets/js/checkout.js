@@ -203,7 +203,21 @@ const footerTotal = document.getElementById("footer-total");
 
 const placeOrderBtn = document.getElementById("place-order");
 
+// ==========================================
+// DYNAMIC CHECKOUT BUTTON
+// ==========================================
 
+function updateCheckoutAction() {
+
+    const addresses =
+        JSON.parse(localStorage.getItem("addresses")) || [];
+updateCheckoutAction();
+    if (addresses.length === 0) {
+        placeOrderBtn.textContent = "Add Address";
+    } else {
+        placeOrderBtn.textContent = "Place Order";
+    }
+}
 // ==========================================
 // CHECK ORYMART DELIVERY AREA
 // ==========================================
@@ -741,13 +755,14 @@ placeOrderBtn.addEventListener("click", async () => {
             return;
         }
 
-        const addresses = JSON.parse(localStorage.getItem("addresses")) || [];
+       const addresses =
+    JSON.parse(localStorage.getItem("addresses")) || [];
 
-        if (addresses.length === 0) {
-            alert("Please add a delivery address.");
-            window.location.href = "address.html";
-            return;
-        }
+if (addresses.length === 0) {
+
+    window.location.href = "address.html";
+    return;
+}
 
         const userLocation =
             JSON.parse(localStorage.getItem("userLocation"));
