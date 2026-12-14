@@ -1,244 +1,180 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Orymart</title>
 
-<title>Checkout | Orymart</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/checkout.css">
 
-<link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="assets/css/checkout.css">
-
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body>
 
 <div class="app">
 
-<!-- Header -->
+    <!-- Header -->
+    <header class="checkout-header">
+        <a href="javascript:history.back()" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <h2>Checkout</h2>
+    </header>
 
-<header class="checkout-header">
+    <!-- Empty Checkout -->
+    <section
+        id="empty-checkout"
+        class="empty-checkout"
+        style="display:none;">
 
-<a href="javascript:history.back()" class="back-btn">
+        <div class="empty-checkout-icon">
+            <i class="fa-solid fa-basket-shopping"></i>
+        </div>
 
-<i class="fa-solid fa-arrow-left"></i>
+        <h2>Your Cart is Empty</h2>
 
-</a>
+        <p>
+            Looks like you haven't added anything to your cart yet.
+        </p>
 
-<h2>Checkout</h2>
+        <a href="index.html" class="continue-shopping-btn">
+            <i class="fa-solid fa-cart-shopping"></i>
+            Continue Shopping
+        </a>
 
-</header>
+    </section>
 
-<!-- Empty Checkout -->
+    <div id="checkout-content">
 
-<section
-    id="empty-checkout"
-    class="empty-checkout"
-    style="display:none;">
+        <!-- Delivery Address -->
+        <section class="checkout-card">
 
-    <div class="empty-checkout-icon">
+            <div class="card-title">
+                <i class="fa-solid fa-location-dot"></i>
+                <h3>Delivery Address</h3>
+            </div>
 
-        <i class="fa-solid fa-basket-shopping"></i>
+            <div id="delivery-address">
+                <p>No Address Selected</p>
+            </div>
+
+            <a href="address.html?redirect=checkout.html"
+                class="change-btn">
+                Change Address
+            </a>
+
+        </section>
+
+        <!-- Shopping Bag -->
+        <section class="checkout-card">
+
+            <div class="card-title">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <h3>Shopping Bag</h3>
+            </div>
+
+            <div id="checkout-items"></div>
+
+        </section>
+
+        <!-- Bill Details -->
+        <section class="checkout-card">
+
+            <div class="card-title">
+                <i class="fa-solid fa-file-invoice"></i>
+                <h3>Bill Details</h3>
+            </div>
+
+            <div class="bill-row">
+                <span>Items Total</span>
+                <span id="items-total">₹0</span>
+            </div>
+
+            <div class="bill-row">
+                <span>Delivery Fee</span>
+                <span id="delivery-fee">₹0</span>
+            </div>
+
+            <p id="delivery-message" class="delivery-message"></p>
+
+            <div class="bill-row">
+                <span>Platform Fee</span>
+                <span id="platform-fee">₹0</span>
+            </div>
+
+            <hr>
+
+            <div class="bill-row total">
+                <span>Grand Total</span>
+                <span id="grand-total">₹0</span>
+            </div>
+
+        </section>
+
+        <!-- Payment -->
+        <section class="checkout-card">
+
+            <div class="card-title">
+                <i class="fa-solid fa-wallet"></i>
+                <h3>Payment Method</h3>
+            </div>
+
+            <label class="payment-option">
+                <input type="radio" name="payment" value="COD" checked>
+                Cash on Delivery
+            </label>
+
+            <label class="payment-option">
+                <input type="radio" name="payment" value="UPI">
+                UPI
+            </label>
+
+            <label class="payment-option">
+                <input type="radio" name="payment" value="Card">
+                Credit / Debit Card
+            </label>
+
+        </section>
 
     </div>
 
-    <h2>Your Cart is Empty</h2>
-
-    <p>
-        Looks like you haven't added anything to your cart yet.
-    </p>
-
-    <a
-        href="index.html"
-        class="continue-shopping-btn">
-
-        <i class="fa-solid fa-cart-shopping"></i>
-
-        Continue Shopping
-
-    </a>
-
-</section>
-
-
-
-<div id="checkout-content">
-
-    <!-- Delivery Address -->
-
-    <section class="checkout-card">
-
-        <div class="card-title">
-
-            <i class="fa-solid fa-location-dot"></i>
-
-            <h3>Delivery Address</h3>
-
-        </div>
-
-        <div id="delivery-address">
-
-            <p>No Address Selected</p>
-
-        </div>
-
-      <a href="address.html?redirect=checkout.html" class="change-btn">
-    Change Address
-</a>
-
-    </section>
-
-
-    <!-- Shopping Bag -->
-
-    <section class="checkout-card">
-
-        <div class="card-title">
-
-            <i class="fa-solid fa-bag-shopping"></i>
-
-            <h3>Shopping Bag</h3>
-
-        </div>
-
-        <div id="checkout-items"></div>
-
-    </section>
-
-
-    <!-- Bill Details -->
-
-    <section class="checkout-card">
-
-        <div class="card-title">
-
-            <i class="fa-solid fa-file-invoice"></i>
-
-            <h3>Bill Details</h3>
-
-        </div>
-
-        <div class="bill-row">
-
-            <span>Items Total</span>
-
-            <span id="items-total">₹0</span>
-
-        </div>
-
-        <div class="bill-row">
-
-            <span>Delivery Fee</span>
-
-            <span id="delivery-fee">₹0</span>
-
-        </div>
-
-        <p id="delivery-message"
-           class="delivery-message"></p>
-
-        <div class="bill-row">
-
-            <span>Platform Fee</span>
-
-            <span id="platform-fee">₹0</span>
-
-        </div>
-
-        <hr>
-
-        <div class="bill-row total">
-
-            <span>Grand Total</span>
-
-            <span id="grand-total">₹0</span>
-
-        </div>
-
-    </section>
-
-
-    <!-- Payment -->
-
-    <section class="checkout-card">
-
-        <div class="card-title">
-
-            <i class="fa-solid fa-wallet"></i>
-
-            <h3>Payment Method</h3>
-
-        </div>
-
-        <label class="payment-option">
-
-            <input
-                type="radio"
-                name="payment"
-                value="COD"
-                checked>
-
-            Cash on Delivery
-
-        </label>
-
-        <label class="payment-option">
-
-            <input
-                type="radio"
-                name="payment"
-                value="UPI">
-
-            UPI
-
-        </label>
-
-        <label class="payment-option">
-
-            <input
-                type="radio"
-                name="payment"
-                value="Card">
-
-            Credit / Debit Card
-
-        </label>
-
-    </section>
-
 </div>
+
 <!-- Footer -->
+<div class="checkout-footer" id="checkout-footer">
 
-<div
-    class="checkout-footer"
-    id="checkout-footer">
+    <div>
+        <small>Total Amount</small>
+        <h3 id="footer-total">₹0</h3>
+    </div>
 
-<div>
-
-<small>Total Amount</small>
-
-<h3 id="footer-total">₹0</h3>
-
-</div>
-
-<button id="place-order">
-    Add Address
-</button>
+    <button type="button" id="place-order">
+        Add Address
+    </button>
 
 </div>
 
+<!-- Print Cart -->
 <script>
-const printCart = JSON.parse(localStorage.getItem("printCart")) || [];
-
-console.log(printCart);
+    const printCart = JSON.parse(localStorage.getItem("printCart")) || [];
+    console.log("Print Cart:", printCart);
 </script>
-<!-- Toast -->
-<div id="toast" class="toast"></div>
+
+<!-- Toast: Only One Element -->
+<div
+    id="toast"
+    class="toast"
+    role="status"
+    aria-live="polite">
+</div>
+
+<!-- JavaScript -->
 <script src="assets/js/cart.js"></script>
 <script src="assets/js/checkout.js"></script>
 <script src="assets/js/store-status.js"></script>
