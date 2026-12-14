@@ -1007,5 +1007,20 @@ window.location.href = "order-success.html";
 });
 
 //=======================
-loadAddress();
-loadStoreSettings();
+// ==========================================
+// CHECK LOGIN BEFORE CHECKOUT
+// ==========================================
+
+const token = localStorage.getItem("token");
+const user = JSON.parse(localStorage.getItem("user"));
+
+if (!token || !user) {
+
+    window.location.href = "login.html?redirect=checkout.html";
+
+} else {
+
+    loadAddress();
+    loadStoreSettings();
+
+}
