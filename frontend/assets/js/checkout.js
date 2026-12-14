@@ -947,6 +947,15 @@ alert("✅ Print order placed successfully!");
             const finalTotal =
                 total + deliveryCharge + PLATFORM;
 
+                if (cartTotal < 99) {
+    const remaining = (99 - cartTotal).toFixed(2);
+
+    showToast(`Minimum order ₹99 hai. ₹${remaining} aur add karein.`);
+    return;
+}
+
+console.log("Going to place order...");
+
           console.log("Going to place order...");
 
 const token = localStorage.getItem("token");
