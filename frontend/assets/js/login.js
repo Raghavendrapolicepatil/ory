@@ -166,7 +166,7 @@ loginForm.addEventListener(
 
         try {
 // Start Web OTP listener BEFORE sending SMS
-startOTPListener();
+
 
             const response =
                 await fetch(
@@ -493,7 +493,7 @@ if (resendOtpBtn) {
                showToast("New OTP sent successfully 📱");
 
 
-                startOTPListener();
+             
 
 
             }
@@ -521,81 +521,5 @@ if (resendOtpBtn) {
 
         }
     );
-
-}
-
-
-// ==========================================
-// Automatic OTP Detection
-// ==========================================
-
-async function startOTPListener() {
-
-    // Browser does not support Web OTP
-    if (!("OTPCredential" in window)) {
-
-        console.log(
-            "Automatic OTP reading is not supported."
-        );
-
-        return;
-
-    }
-
-
-    const controller =
-        new AbortController();
-
-
-    setTimeout(() => {
-
-        controller.abort();
-
-    }, 60000);
-
-
-    try {
-
-        const credential =
-            await navigator.credentials.get({
-
-                otp: {
-                    transport: ["sms"]
-                },
-
-                signal:
-                    controller.signal
-
-            });
-
-
-        if (!credential) {
-            return;
-        }
-
-
-        // Fill OTP automatically
-        otpInput.value =
-    credential.code.replace(/\D/g, "").slice(0, 4);
-
-otpInput.dispatchEvent(
-    new Event("input", { bubbles: true })
-);
-
-
-        // Automatically verify
-        verifyOtpBtn.click();
-
-    }
-
-
-    catch (error) {
-
-        console.log(
-            "Automatic OTP reading unavailable:",
-            error
-        );
-
-    }
 
 }
