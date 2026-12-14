@@ -622,13 +622,24 @@ form.addEventListener(
 
         saveAddresses();
 
-        popup.classList.remove("active");
+popup.classList.remove("active");
 
-        resetForm();
+resetForm();
 
-        editingIndex = null;
+editingIndex = null;
 
-        renderAddresses();
+renderAddresses();
+
+// Redirect to checkout if opened from checkout page
+const redirect = new URLSearchParams(
+    window.location.search
+).get("redirect");
+
+if (redirect === "checkout.html") {
+
+    window.location.href = "address.html?redirect=checkout.html";
+
+}
 
     }
 );
