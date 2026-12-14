@@ -3,11 +3,25 @@
 // ==========================================
 
 const existingToken = localStorage.getItem("token");
+const existingUser = JSON.parse(
+    localStorage.getItem("user") || "null"
+);
 
-if (existingToken) {
+if (existingToken && existingUser) {
 
-    window.location.replace("index.html");
+    if (existingUser.role === "admin") {
+        window.location.replace("admin/dashboard.html");
+    } else {
+        const redirect = new URLSearchParams(
+            window.location.search
+        ).get("redirect");
 
+        window.location.replace(
+            redirect === "checkout.html"
+                ? "checkout.html"
+                : "index.html"
+        );
+    }
 }
 
 // ==========================================
@@ -273,52 +287,35 @@ verifyOtpBtn.addEventListener(
                 JSON.stringify(data.user)
             );
 
+// ==========================================
+// Redirect After Login
+// ==========================================
 
-            // ==================================
-            // Redirect
-            // ==================================
+if (
+    data.user &&
+    data.user.role === "admin"
+) {
 
-            if (
-                data.user &&
-                data.user.role === "admin"
-            ) {
+    window.location.href =
+        "admin/dashboard.html";
 
-                window.location.href =
-                    "admin/dashboard.html";
+} else {
 
-            }
+    const redirect = new URLSearchParams(
+        window.location.search
+    ).get("redirect");
 
-            else {
+    if (redirect === "checkout.html") {
 
-                window.location.href =
-                    "index.html";
+        window.location.href = "checkout.html";
 
-            }
+    } else {
 
-        }
-
-
-        catch (error) {
-
-            console.error(
-                "Verify OTP Error:",
-                error
-            );
-
-            alert(
-                "Unable to verify OTP. Please try again."
-            );
-
-            verifyOtpBtn.disabled =
-                false;
-
-            verifyOtpBtn.textContent =
-                "Verify";
-
-        }
+        window.location.href = "index.html";
 
     }
-);
+
+}
 
 
 // ==========================================
