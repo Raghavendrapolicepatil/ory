@@ -402,7 +402,26 @@ locationText.addEventListener(
     getUserLocation
 );
 
-// Auto detect location every 5 seconds
-setInterval(() => {
+// ==========================================
+// AUTO DETECT LOCATION AFTER 5 SECONDS
+// ==========================================
+
+setTimeout(() => {
+
+    const savedLocation = JSON.parse(
+        localStorage.getItem("userLocation") || "null"
+    );
+
+    // Already location detected
+    if (
+        savedLocation &&
+        savedLocation.latitude &&
+        savedLocation.longitude
+    ) {
+        return;
+    }
+
+    // Detect location automatically
     getUserLocation();
+
 }, 5000);
