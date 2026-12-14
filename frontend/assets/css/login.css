@@ -622,3 +622,76 @@
     }
 
 }
+
+/* ==========================================
+   LOGIN PAGE WIDTH FIX
+========================================== */
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.app {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.login-container form {
+    width: 100%;
+    max-width: 420px;
+    box-sizing: border-box;
+}
+
+/* OTP layout */
+
+#otpSection {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 22px;
+}
+
+.otp-input-wrapper {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.otp-slots {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.otp-slot {
+    flex: 1;
+    max-width: 65px;
+    min-width: 0;
+    height: 62px;
+    box-sizing: border-box;
+}
+
+/* Mobile adjustment */
+
+@media (max-width: 480px) {
+    .login-container {
+        padding: 16px;
+    }
+
+    .otp-slots {
+        gap: 9px;
+    }
+
+    .otp-slot {
+        height: 56px;
+    }
+}
