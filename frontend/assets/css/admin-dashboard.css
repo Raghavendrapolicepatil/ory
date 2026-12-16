@@ -224,3 +224,24 @@ padding:15px;
     border-bottom:none;
 
 }
+
+
+#enable-notifications {
+    background: #16a34a;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+#enable-notifications:hover {
+    background: #15803d;
+}
+
+#notification-status {
+    color: #666;
+    font-size: 14px;
+}

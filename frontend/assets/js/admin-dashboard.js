@@ -237,3 +237,96 @@ function loadLatestUsers(users) {
 loadDashboard();
 
 setInterval(loadDashboard, 10000);
+
+
+// ==========================================
+// Orymart Push Notifications
+// ==========================================
+
+const VAPID_PUBLIC_KEY = "PASTE_YOUR_PUBLIC_KEY_HERE";
+
+const notificationButton = document.getElementById("enable-notifications");
+const notificationStatus = document.getElementById("notification-status");
+
+function urlBase64ToUint8Array(base64String) {
+    const padding = "=".repeat((4 - base64String.length % 4) % 4);
+
+    const base64 = (base64String + padding)
+        .replace(/-/g, "+")
+        .replace(/_/g, "/");
+
+    const rawData = window.atob(base64);
+
+    return Uint8Array.from(
+        [...rawData].map(char => char.charCodeAt(0))
+    );
+}
+
+async function enablePushNotifications() {
+    try {
+        if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+            throw new Error("Push notifications are not supported on this browser.");
+        }
+
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+            throw new Error("Admin login required. Please login again.");
+        }
+
+        if (!VAPID_PUBLIC_KEY || VAPID_PUBLIC_KEY === "PASTE_YOUR_PUBLIC_KEY_HERE") {
+            throw new Error("Please add your VAPID public key first.");
+        }
+
+        notificationStatus.textContent = "Requesting permission...";
+
+        const permission = await Notification.requestPermission();
+
+        if (permission !== "granted") {
+            throw new Error("Notification permission was not granted.");
+        }
+
+        const registration = await navigator.serviceWorker.register("/service-worker.js");
+
+        await navigator.serviceWorker.ready;
+
+        let subscription = await registration.pushManager.getSubscription();
+
+        if (!subscription) {
+            subscription = await registration.pushManager.subscribe({
+                userVisibleOnly: true,
+                applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+            });
+        }
+
+        const response = await fetch(`${API}/push/subscribe`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify(subscription)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Subscription failed.");
+        }
+
+        notificationStatus.textContent = "Notifications enabled successfully!";
+
+        notificationButton.textContent = "Notifications Enabled";
+        notificationButton.disabled = true;
+
+    } catch (error) {
+        console.error("Push notification error:", error);
+
+        notificationStatus.textContent = error.message;
+        alert(error.message);
+    }
+}
+
+if (notificationButton) {
+    notificationButton.addEventListener("click", enablePushNotifications);
+}
