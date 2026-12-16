@@ -288,7 +288,11 @@ try {
                 );
 
             } catch (error) {
-                console.error("Push delivery error:", error.statusCode);
+              console.error("Push delivery error:", {
+    statusCode: error.statusCode,
+    message: error.message,
+    body: error.body
+});
 
                 // Remove expired subscriptions
                 if ([404, 410].includes(error.statusCode)) {
