@@ -1519,25 +1519,22 @@ refreshFloatingCart();
 // BUY NOW
 // ==========================================
 
-function buyNow(){
 
-    if(
+function buyNow() {
 
-        getProductQty(
+    const cartId = getCurrentCartId();
 
-            currentProduct.id
+    const existingQty = getProductQty(cartId);
 
-        )===0
-
-    ){
-
+    // Add only if selected variant is not already in cart
+    if (existingQty === 0) {
         addCurrentProduct();
-
     }
 
-    location.href="checkout.html";
-
+    // Go directly to checkout
+    window.location.href = "checkout.html";
 }
+
 
 // ==========================================
 // BOTTOM PRICE
