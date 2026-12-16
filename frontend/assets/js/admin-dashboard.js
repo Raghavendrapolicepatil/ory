@@ -249,10 +249,8 @@ const VAPID_PUBLIC_KEY = "BL71JZc-fk_2L3RMKI3TPWbMlwvHmJgIr5mCl1ab3EOLp_gFD-w9Mg
 const notificationButton = document.getElementById("enable-notifications");
 const notificationStatus = document.getElementById("notification-status");
 
-// Convert VAPID key
 function urlBase64ToUint8Array(base64String) {
     const padding = "=".repeat((4 - base64String.length % 4) % 4);
-
     const base64 = (base64String + padding)
         .replace(/-/g, "+")
         .replace(/_/g, "/");
@@ -264,106 +262,79 @@ function urlBase64ToUint8Array(base64String) {
     );
 }
 
-// Enable Notifications
 async function enablePushNotifications() {
-
     try {
-
         notificationButton.disabled = true;
         notificationStatus.textContent = "Enabling notifications...";
 
-        // Browser support
         if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
-            throw new Error("Your browser does not support push notifications.");
+            throw new Error("Push notifications are not supported.");
         }
 
-        // Admin token
         const token = localStorage.getItem("token");
 
         if (!token) {
-            throw new Error("Admin login required. Please login again.");
+            throw new Error("Admin login required.");
         }
 
-        // Notification permission
-        const permission = await Notification.requestPermission();
+        // Permission must be granted
+        if (Notification.permission !== "granted") {
+            const permission = await Notification.requestPermission();
 
-        if (permission !== "granted") {
-            throw new Error("Please allow notification permission.");
+            if (permission !== "granted") {
+                throw new Error("Please allow notification permission.");
+            }
         }
 
-        // Register service worker
+        // Register and wait for Service Worker
         const registration = await navigator.serviceWorker.register(
             "/service-worker.js"
         );
 
         await navigator.serviceWorker.ready;
 
-        // Get existing subscription
+        // Check existing subscription
         let subscription = await registration.pushManager.getSubscription();
 
-        // Create new subscription if needed
         if (!subscription) {
-
             subscription = await registration.pushManager.subscribe({
                 userVisibleOnly: true,
                 applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
             });
-
         }
 
-        // Save subscription in backend
+        // Save subscription
         const response = await fetch(`${API}/push/subscribe`, {
-
             method: "POST",
-
             headers: {
                 "Content-Type": "application/json",
                 "Authorization": `Bearer ${token}`
             },
-
             body: JSON.stringify(subscription)
-
         });
 
         const result = await response.json();
 
         if (!response.ok) {
-            throw new Error(result.message || "Subscription failed.");
+            throw new Error(result.message || "Subscription save failed.");
         }
 
-        // Success
-        notificationStatus.textContent =
-            "Notifications enabled successfully!";
-
+        notificationStatus.textContent = "Notifications enabled successfully!";
         notificationButton.innerHTML =
             '<i class="ri-check-line"></i> Notifications Enabled';
 
-        notificationButton.disabled = true;
-
         alert("Orymart notifications enabled successfully!");
 
-    }
-
-    catch (error) {
-
+    } catch (error) {
         console.error("Push notification error:", error);
-
         notificationStatus.textContent = error.message;
-
-        notificationButton.disabled = false;
-
         alert(error.message);
 
+    } finally {
+        notificationButton.disabled = false;
     }
-
 }
 
-// Button click
 if (notificationButton) {
-
-    notificationButton.addEventListener(
-        "click",
-        enablePushNotifications
-    );
-
+    notificationButton.addEventListener("click", enablePushNotifications);
 }
