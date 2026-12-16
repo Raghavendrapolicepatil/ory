@@ -314,6 +314,10 @@ async function enablePushNotifications() {
 
         const result = await response.json();
 
+console.log("Push API Status:", response.status);
+console.log("Push API Response:", result);
+console.log("Subscription Endpoint:", subscription.endpoint);
+
         if (!response.ok) {
             throw new Error(result.message || "Subscription save failed.");
         }
