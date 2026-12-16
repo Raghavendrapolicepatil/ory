@@ -239,6 +239,131 @@ loadDashboard();
 setInterval(loadDashboard, 10000);
 
 
+
 // ==========================================
 // Orymart Push Notifications
-//=======================================
+// ==========================================
+
+const VAPID_PUBLIC_KEY = "BL71JZc-fk_2L3RMKI3TPWbMlwvHmJgIr5mCl1ab3EOLp_gFD-w9MgnrHogdfkpymAUCSEIWr4Q6UwQWKOTi_j4";
+
+const notificationButton = document.getElementById("enable-notifications");
+const notificationStatus = document.getElementById("notification-status");
+
+// Convert VAPID key
+function urlBase64ToUint8Array(base64String) {
+    const padding = "=".repeat((4 - base64String.length % 4) % 4);
+
+    const base64 = (base64String + padding)
+        .replace(/-/g, "+")
+        .replace(/_/g, "/");
+
+    const rawData = window.atob(base64);
+
+    return Uint8Array.from(
+        [...rawData].map(char => char.charCodeAt(0))
+    );
+}
+
+// Enable Notifications
+async function enablePushNotifications() {
+
+    try {
+
+        notificationButton.disabled = true;
+        notificationStatus.textContent = "Enabling notifications...";
+
+        // Browser support
+        if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+            throw new Error("Your browser does not support push notifications.");
+        }
+
+        // Admin token
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+            throw new Error("Admin login required. Please login again.");
+        }
+
+        // Notification permission
+        const permission = await Notification.requestPermission();
+
+        if (permission !== "granted") {
+            throw new Error("Please allow notification permission.");
+        }
+
+        // Register service worker
+        const registration = await navigator.serviceWorker.register(
+            "/service-worker.js"
+        );
+
+        await navigator.serviceWorker.ready;
+
+        // Get existing subscription
+        let subscription = await registration.pushManager.getSubscription();
+
+        // Create new subscription if needed
+        if (!subscription) {
+
+            subscription = await registration.pushManager.subscribe({
+                userVisibleOnly: true,
+                applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+            });
+
+        }
+
+        // Save subscription in backend
+        const response = await fetch(`${API}/push/subscribe`, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+
+            body: JSON.stringify(subscription)
+
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || "Subscription failed.");
+        }
+
+        // Success
+        notificationStatus.textContent =
+            "Notifications enabled successfully!";
+
+        notificationButton.innerHTML =
+            '<i class="ri-check-line"></i> Notifications Enabled';
+
+        notificationButton.disabled = true;
+
+        alert("Orymart notifications enabled successfully!");
+
+    }
+
+    catch (error) {
+
+        console.error("Push notification error:", error);
+
+        notificationStatus.textContent = error.message;
+
+        notificationButton.disabled = false;
+
+        alert(error.message);
+
+    }
+
+}
+
+// Button click
+if (notificationButton) {
+
+    notificationButton.addEventListener(
+        "click",
+        enablePushNotifications
+    );
+
+}
