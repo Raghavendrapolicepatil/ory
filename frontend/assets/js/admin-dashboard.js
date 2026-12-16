@@ -292,15 +292,46 @@ async function enablePushNotifications() {
 
         await navigator.serviceWorker.ready;
 
-        // Check existing subscription
-        let subscription = await registration.pushManager.getSubscription();
+      
+// Check existing subscription
+let subscription = await registration.pushManager.getSubscription();
 
-        if (!subscription) {
-            subscription = await registration.pushManager.subscribe({
-                userVisibleOnly: true,
-                applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
-            });
-        }
+// Current VAPID public key
+const newApplicationServerKey =
+    urlBase64ToUint8Array(VAPID_PUBLIC_KEY);
+
+// Compare existing subscription key with current key
+if (subscription) {
+    const oldKey = subscription.options.applicationServerKey;
+
+    const oldKeyArray = oldKey
+        ? Array.from(new Uint8Array(oldKey))
+        : [];
+
+    const newKeyArray = Array.from(newApplicationServerKey);
+
+    const sameKey =
+        oldKeyArray.length === newKeyArray.length &&
+        oldKeyArray.every((byte, index) => byte === newKeyArray[index]);
+
+    // Remove old subscription if keys do not match
+    if (!sameKey) {
+        await subscription.unsubscribe();
+        subscription = null;
+        console.log("Old VAPID subscription removed.");
+    }
+}
+
+// Create fresh subscription if needed
+if (!subscription) {
+    subscription = await registration.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: newApplicationServerKey
+    });
+
+    console.log("Fresh VAPID subscription created.");
+}
+
 
         // Save subscription
         const response = await fetch(`${API}/push/subscribe`, {
