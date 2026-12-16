@@ -243,7 +243,7 @@ setInterval(loadDashboard, 10000);
 // Orymart Push Notifications
 // ==========================================
 
-const VAPID_PUBLIC_KEY = "PASTE_YOUR_PUBLIC_KEY_HERE";
+const VAPID_PUBLIC_KEY = "BL71JZc-fk_2L3RMKI3TPWbMlwvHmJgIr5mCl1ab3EOLp_gFD-w9MgnrHogdfkpymAUCSEIWr4Q6UwQWKOTi_j4";
 
 const notificationButton = document.getElementById("enable-notifications");
 const notificationStatus = document.getElementById("notification-status");
@@ -274,8 +274,8 @@ async function enablePushNotifications() {
             throw new Error("Admin login required. Please login again.");
         }
 
-        if (!VAPID_PUBLIC_KEY || VAPID_PUBLIC_KEY === "PASTE_YOUR_PUBLIC_KEY_HERE") {
-            throw new Error("Please add your VAPID public key first.");
+        if (!VAPID_PUBLIC_KEY || VAPID_PUBLIC_KEY === "BL71JZc-fk_2L3RMKI3TPWbMlwvHmJgIr5mCl1ab3EOLp_gFD-w9MgnrHogdfkpymAUCSEIWr4Q6UwQWKOTi_j4") {
+            throw new Error("BL71JZc-fk_2L3RMKI3TPWbMlwvHmJgIr5mCl1ab3EOLp_gFD-w9MgnrHogdfkpymAUCSEIWr4Q6UwQWKOTi_j4");
         }
 
         notificationStatus.textContent = "Requesting permission...";
