@@ -1,6 +1,8 @@
 const Order = require("../models/order");
 const Product = require("../models/product");
 const Settings = require("../models/settings");
+const PushSubscription = require("../models/PushSubscription");
+const webpush = require("../config/webpush");
 // ==========================================
 // Place Order
 // ==========================================
@@ -259,6 +261,51 @@ const order = await Order.create({
     status: "Pending"
 
 });
+
+
+// ==========================================
+// SEND NEW ORDER PUSH NOTIFICATION
+// ==========================================
+
+try {
+    const subscriptions = await PushSubscription.find();
+
+    const notificationPayload = JSON.stringify({
+        title: "🛒 New Order - Orymart",
+        body: `New order #${order._id.toString().slice(-6)} received. Amount: ₹${order.totalAmount}`,
+        url: "/admin/orders.html"
+    });
+
+    await Promise.allSettled(
+        subscriptions.map(async (subscription) => {
+            try {
+                await webpush.sendNotification(
+                    {
+                        endpoint: subscription.endpoint,
+                        keys: subscription.keys
+                    },
+                    notificationPayload
+                );
+
+            } catch (error) {
+                console.error("Push delivery error:", error.statusCode);
+
+                // Remove expired subscriptions
+                if ([404, 410].includes(error.statusCode)) {
+                    await PushSubscription.deleteOne({
+                        _id: subscription._id
+                    });
+                }
+            }
+        })
+    );
+
+    console.log("New order notifications processed.");
+
+} catch (notificationError) {
+    console.error("Notification error:", notificationError);
+}
+
 
         res.status(201).json({
 
