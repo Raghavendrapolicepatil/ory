@@ -244,7 +244,7 @@ setInterval(loadDashboard, 10000);
 // Orymart Push Notifications
 // ==========================================
 
-const VAPID_PUBLIC_KEY = "BL71JZc-fk_2L3RMKI3TPWbMlwvHmJgIr5mCl1ab3EOLp_gFD-w9MgnrHogdfkpymAUCSEIWr4Q6UwQWKOTi_j4";
+const VAPID_PUBLIC_KEY = "BAl5nVAjYBXf4k8B87ul0aXwnnWPGsTKxb-6l0oCvQ8LQjeQyJx4ouHfucOxOxArYQc_57QAwx2wcX705GsEFdU";
 
 const notificationButton = document.getElementById("enable-notifications");
 const notificationStatus = document.getElementById("notification-status");
