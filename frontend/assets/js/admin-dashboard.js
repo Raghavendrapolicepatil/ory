@@ -345,6 +345,9 @@ if (!subscription) {
 
         const result = await response.json();
 
+console.log("PUSH STATUS:", response.status);
+console.log("PUSH RESPONSE:", result);
+
 console.log("Push API Status:", response.status);
 console.log("Push API Response:", result);
 console.log("Subscription Endpoint:", subscription.endpoint);
