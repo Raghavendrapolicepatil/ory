@@ -335,6 +335,38 @@ async function enablePushNotifications() {
     }
 }
 
+
+async function checkPushSubscription() {
+    try {
+        if (!("serviceWorker" in navigator)) return;
+
+        const registration = await navigator.serviceWorker.ready;
+        const subscription =
+            await registration.pushManager.getSubscription();
+
+        if (subscription && Notification.permission === "granted") {
+            notificationStatus.textContent =
+                "Notifications enabled successfully!";
+
+            notificationButton.innerHTML =
+                '<i class="ri-check-line"></i> Notifications Enabled';
+        } else {
+            notificationStatus.textContent =
+                "Enable notifications to receive new order alerts.";
+
+            notificationButton.innerHTML =
+                '<i class="ri-notification-3-line"></i> Enable Notifications';
+        }
+    } catch (error) {
+        console.error("Subscription status error:", error);
+    }
+}
+
+if (notificationButton) {
+    checkPushSubscription();
+}
+
+
 if (notificationButton) {
     notificationButton.addEventListener("click", enablePushNotifications);
 }
