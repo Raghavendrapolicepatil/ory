@@ -866,12 +866,32 @@ function getFreshCurrentLocation() {
 
     });
 }
+
+// ==========================================
+// PREVENT DOUBLE ORDER
+// ==========================================
+
+let isPlacingOrder = false;
+
 // ==========================================
 // Place Order
 // ==========================================
 placeOrderBtn.addEventListener("click", async () => {
 
-console.time("TOTAL ORDER TIME");
+    // Prevent multiple clicks
+    if (isPlacingOrder) {
+        console.log("Order already processing. Duplicate click blocked.");
+        return;
+    }
+
+    isPlacingOrder = true;
+
+    const originalButtonText = placeOrderBtn.textContent;
+
+    placeOrderBtn.disabled = true;
+    placeOrderBtn.textContent = "Placing Order...";
+
+    console.time("TOTAL ORDER TIME");
 
     try {
 
@@ -964,10 +984,6 @@ console.timeEnd("GPS TIME");
 
     alert(error.message);
     return;
-
-} finally {
-
-    placeOrderBtn.disabled = false;
 
 }
 
@@ -1146,11 +1162,19 @@ window.location.href = "order-success.html";
 
 
 
-   } catch (err) {
+} catch (err) {
 
     console.error(err);
 
     showToast(err.message || "Something went wrong");
+
+} finally {
+
+    // Unlock button after request finishes
+    isPlacingOrder = false;
+
+    placeOrderBtn.disabled = false;
+    placeOrderBtn.textContent = originalButtonText;
 
 }
 
