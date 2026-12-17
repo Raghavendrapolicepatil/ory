@@ -755,6 +755,56 @@ function editPrintItem(index) {
     window.location.href = "print.html";
 
 }
+
+// ==========================================
+// GET FRESH CURRENT GPS LOCATION
+// ==========================================
+
+function getFreshCurrentLocation() {
+
+    return new Promise((resolve, reject) => {
+
+        if (!navigator.geolocation) {
+            reject(new Error("GPS is not supported."));
+            return;
+        }
+
+        navigator.geolocation.getCurrentPosition(
+
+            (position) => {
+
+                const location = {
+                    city: "Current Location",
+                    latitude: position.coords.latitude,
+                    longitude: position.coords.longitude,
+                    accuracy: position.coords.accuracy
+                };
+
+                console.log("FRESH GPS LOCATION:", location);
+
+                resolve(location);
+            },
+
+            (error) => {
+
+                console.error("GPS Error:", error);
+
+                reject(
+                    new Error(
+                        "Current location nahi mil payi. GPS permission allow karke dobara try karein."
+                    )
+                );
+            },
+
+            {
+                enableHighAccuracy: true,
+                timeout: 20000,
+                maximumAge: 0
+            }
+        );
+    });
+}
+
 // ==========================================
 // Place Order
 // ==========================================
@@ -780,9 +830,6 @@ if (addresses.length === 0) {
     window.location.href = "address.html?redirect=checkout.html";
     return;
 }
-
-        const userLocation =
-            JSON.parse(localStorage.getItem("userLocation"));
 
         const user =
             JSON.parse(localStorage.getItem("user"));
@@ -810,9 +857,6 @@ if (addresses.length === 0) {
             return;
         }
 
-// ==========================================
-// MINIMUM ORDER VALIDATION
-// ==========================================
 // ==========================================
 // MINIMUM ORDER VALIDATION
 // ==========================================
@@ -851,16 +895,27 @@ if (
     return;
 }
 
+// ==========================================
+// GET FRESH GPS BEFORE PLACING ORDER
+// ==========================================
 
-// If location was already checked and is outside delivery area
-if (userLocation.deliveryAvailable === false) {
+let userLocation;
 
-    alert(
-        "🚫 Delivery unavailable.\n\n" +
-        "Orymart delivery is currently available only within 5 KM."
-    );
+try {
 
+    placeOrderBtn.disabled = true;
+
+    userLocation = await getFreshCurrentLocation();
+
+} catch (error) {
+
+    alert(error.message);
     return;
+
+} finally {
+
+    placeOrderBtn.disabled = false;
+
 }
 
        // -----------------------------
