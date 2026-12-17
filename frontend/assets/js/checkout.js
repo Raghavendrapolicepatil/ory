@@ -880,20 +880,6 @@ if (cart.length > 0 && cartTotal < 99) {
 }
 
 console.log("Minimum Order Validation Passed");
-        // ==========================================
-// CHECK ORYMART DELIVERY AREA
-// ==========================================
-
-if (
-    !userLocation ||
-    typeof userLocation.latitude !== "number" ||
-    typeof userLocation.longitude !== "number"
-) {
-
-    alert("📍 Please select your delivery location first.");
-
-    return;
-}
 
 // ==========================================
 // GET FRESH GPS BEFORE PLACING ORDER
