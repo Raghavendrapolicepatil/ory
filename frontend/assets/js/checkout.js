@@ -810,6 +810,8 @@ function getFreshCurrentLocation() {
 // ==========================================
 placeOrderBtn.addEventListener("click", async () => {
 
+console.time("TOTAL ORDER TIME");
+
     try {
 
         const cart = JSON.parse(localStorage.getItem("cart")) || [];
@@ -891,7 +893,11 @@ try {
 
     placeOrderBtn.disabled = true;
 
-    userLocation = await getFreshCurrentLocation();
+    console.time("GPS TIME");
+
+userLocation = await getFreshCurrentLocation();
+
+console.timeEnd("GPS TIME");
 
 } catch (error) {
 
@@ -1008,6 +1014,8 @@ if (!token) {
 
 }
 
+console.time("BACKEND TIME");
+
 const response = await fetch(
     "https://snackible-backend.onrender.com/api/orders",
     {
@@ -1052,6 +1060,9 @@ const response = await fetch(
 
     }
 );
+
+console.timeEnd("BACKEND TIME");
+
 const data = await response.json();
 
 console.log("Status:", response.status);
@@ -1064,6 +1075,8 @@ if (!response.ok) {
 
 localStorage.removeItem("cart");
 localStorage.removeItem("printCart");
+
+console.timeEnd("TOTAL ORDER TIME");
 
 alert("Order Placed Successfully");
 
