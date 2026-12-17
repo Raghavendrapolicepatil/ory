@@ -757,12 +757,74 @@ function editPrintItem(index) {
 }
 
 // ==========================================
-// GET FRESH CURRENT GPS LOCATION
+// BACKGROUND GPS
 // ==========================================
 
+let latestLiveLocation = null;
+let latestLocationTime = 0;
+let gpsWatchId = null;
+
+function startBackgroundGPS() {
+
+    if (!navigator.geolocation) return;
+
+    gpsWatchId = navigator.geolocation.watchPosition(
+
+        (position) => {
+
+            latestLiveLocation = {
+                city: "Current Location",
+                latitude: position.coords.latitude,
+                longitude: position.coords.longitude,
+                accuracy: position.coords.accuracy
+            };
+
+            latestLocationTime = Date.now();
+
+            console.log(
+                "BACKGROUND GPS UPDATED:",
+                latestLiveLocation
+            );
+
+        },
+
+        (error) => {
+            console.log("Background GPS:", error.message);
+        },
+
+        {
+            enableHighAccuracy: false,
+            maximumAge: 0,
+            timeout: 15000
+        }
+
+    );
+}
+
+// Start GPS when checkout loads
+startBackgroundGPS();
+
+// ==========================================
+// GET FRESH CURRENT GPS LOCATION
+// ==========================================
 function getFreshCurrentLocation() {
 
     return new Promise((resolve, reject) => {
+
+        // Use a recent live GPS reading (maximum 5 seconds old)
+        if (
+            latestLiveLocation &&
+            Date.now() - latestLocationTime <= 5000
+        ) {
+
+            console.log(
+                "USING RECENT LIVE GPS:",
+                latestLiveLocation
+            );
+
+            resolve(latestLiveLocation);
+            return;
+        }
 
         if (!navigator.geolocation) {
             reject(new Error("GPS is not supported."));
@@ -787,24 +849,23 @@ function getFreshCurrentLocation() {
 
             (error) => {
 
-                console.error("GPS Error:", error);
-
                 reject(
                     new Error(
-                        "Current location nahi mil payi. GPS permission allow karke dobara try karein."
+                        "Current location nahi mil payi. GPS permission allow karein."
                     )
                 );
+
             },
 
-           {
-    enableHighAccuracy: false,
-    timeout: 10000,
-    maximumAge: 0
-}
+            {
+                enableHighAccuracy: false,
+                timeout: 10000,
+                maximumAge: 0
+            }
         );
+
     });
 }
-
 // ==========================================
 // Place Order
 // ==========================================
