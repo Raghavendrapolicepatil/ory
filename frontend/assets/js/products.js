@@ -294,13 +294,14 @@ function renderCartButton(product){
             type="button"
             class="add-btn"
             aria-label="Add ${product.name} to cart"
-            onclick="addProduct(
-                ${product.id},
-                '${product.name.replace(/'/g,"\\'")}',
-                ${product.price},
-                '${product.image}',
-                '${product.weight || ""}'
-            )">
+           onclick="addProduct(
+    ${product.id},
+    '${product.name.replace(/'/g,"\\'")}',
+    ${product.price},
+    '${product.image}',
+    '${product.weight || ""}',
+    ${product.todayDeal === true}
+)">
 
             <i
                 class="ri-add-line"
@@ -337,16 +338,14 @@ function renderCartButton(product){
         </span>
 
         <button
-            type="button"
-            aria-label="Increase ${product.name} quantity"
-            onclick="plusProduct(${product.id})">
-
-            <i
-                class="ri-add-line"
-                aria-hidden="true">
-            </i>
-
-        </button>
+       ${product.todayDeal === true ? "" : `
+<button
+    type="button"
+    aria-label="Increase ${product.name} quantity"
+    onclick="plusProduct(${product.id})">
+    <i class="ri-add-line" aria-hidden="true"></i>
+</button>
+`}
 
     </div>
 
@@ -487,12 +486,11 @@ function createProductCard(product){
 // Add Product
 // ======================================
 
-function addProduct(id,name,price,image){
+function addProduct(id, name, price, image, weight, isTodayDeal = false){
 
-    addToCart(id,name,price,image);
+    addToCart(id, name, price, image, weight, isTodayDeal);
 
     refreshProduct(id);
-
     refreshFloatingCart();
 
 }

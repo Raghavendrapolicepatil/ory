@@ -49,8 +49,7 @@ function saveCart(){
 // ======================================
 // Add Product
 // ======================================
-function addToCart(id, name, price, image, weight){
-
+function addToCart(id, name, price, image, weight, isTodayDeal = false){
 
     cart = getLatestCart();
 
@@ -58,7 +57,16 @@ function addToCart(id, name, price, image, weight){
 
     if(product){
 
-        product.qty++;
+        if(isTodayDeal || product.isTodayDeal === true){
+
+            product.isTodayDeal = true;
+            product.qty = 1;
+
+        }else{
+
+            product.qty++;
+
+        }
 
     }else{
 
@@ -68,7 +76,8 @@ function addToCart(id, name, price, image, weight){
             price,
             image,
             weight,
-            qty:1
+            qty: 1,
+            isTodayDeal: isTodayDeal === true
         });
 
     }
@@ -76,6 +85,7 @@ function addToCart(id, name, price, image, weight){
     saveCart();
 
 }
+
 // ======================================
 // Increase Qty
 // ======================================
@@ -84,9 +94,17 @@ function increaseQty(id){
 
     cart = getLatestCart();
 
-    const product = cart.find(item=>item.id===id);
+    const product = cart.find(item => item.id === id);
 
     if(!product) return;
+
+    if(product.isTodayDeal === true){
+
+        product.qty = 1;
+        saveCart();
+        return;
+
+    }
 
     product.qty++;
 
