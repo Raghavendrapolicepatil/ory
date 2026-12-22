@@ -50,18 +50,23 @@ const orders = await orderRes.json();
 
         usersCount.textContent = users.length;
 
-        // Revenue
+      // ==========================================
+// Revenue - Delivered Orders Only
+// ==========================================
 
-        let totalRevenue = 0;
+let totalRevenue = 0;
 
-        orders.forEach(order => {
+orders.forEach(order => {
 
-            totalRevenue += order.totalAmount || 0;
+    if (order.status?.toLowerCase() === "delivered") {
 
-        });
+        totalRevenue += Number(order.totalAmount) || 0;
 
-        revenue.textContent = "₹" + totalRevenue;
+    }
 
+});
+
+revenue.textContent = "₹" + totalRevenue.toFixed(2);
         // Recent Orders
 
         loadRecentOrders(orders);
