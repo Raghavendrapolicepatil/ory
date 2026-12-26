@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Analytics | Orymart Admin</title>
+
+    <link rel="stylesheet" href="../assets/css/admin-layout.css">
+    <link rel="stylesheet" href="../assets/css/admin-analytics.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="admin">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">Orymart</div>
+
+        <ul class="menu">
+
+            <li>
+                <a href="dashboard.html">
+                    <i class="ri-dashboard-line"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="products.html">
+                    <i class="ri-shopping-bag-line"></i>
+                    Products
+                </a>
+            </li>
+
+            <li>
+                <a href="categories.html">
+                    <i class="ri-layout-grid-line"></i>
+                    Categories
+                </a>
+            </li>
+
+            <li>
+                <a href="orders.html">
+                    <i class="ri-file-list-3-line"></i>
+                    Orders
+                </a>
+            </li>
+
+            <li>
+                <a href="print-orders.html">
+                    <i class="ri-printer-line"></i>
+                    Print Orders
+                </a>
+            </li>
+
+            <li>
+                <a href="users.html">
+                    <i class="ri-user-line"></i>
+                    Users
+                </a>
+            </li>
+
+            <li>
+                <a href="banners.html">
+                    <i class="ri-image-line"></i>
+                    Banners
+                </a>
+            </li>
+
+            <li>
+                <a class="active" href="analytics.html">
+                    <i class="ri-line-chart-line"></i>
+                    Customer Analytics
+                </a>
+            </li>
+
+            <li>
+                <a href="settings.html">
+                    <i class="ri-settings-3-line"></i>
+                    Settings
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+
+        <div class="topbar">
+            <h2>Customer Analytics</h2>
+            <span>Welcome Admin 👋</span>
+        </div>
+
+        <!-- Page Heading -->
+        <section class="analytics-heading">
+            <div>
+                <h1>Customer Behaviour</h1>
+                <p>Understand how customers use Orymart.</p>
+            </div>
+
+            <button id="refreshBtn">
+                <i class="ri-refresh-line"></i>
+                Refresh
+            </button>
+        </section>
+
+        <div id="errorMessage" class="error-message" hidden></div>
+
+        <!-- Analytics Cards -->
+        <section class="analytics-cards">
+
+            <div class="analytics-card">
+                <div class="analytics-icon purple">
+                    <i class="ri-pulse-line"></i>
+                </div>
+                <p>Total Events</p>
+                <h2 id="totalEvents">—</h2>
+                <small>Recorded activities</small>
+            </div>
+
+            <div class="analytics-card">
+                <div class="analytics-icon blue">
+                    <i class="ri-user-line"></i>
+                </div>
+                <p>Customer Sessions</p>
+                <h2 id="totalSessions">—</h2>
+                <small>Unique sessions</small>
+            </div>
+
+            <div class="analytics-card">
+                <div class="analytics-icon orange">
+                    <i class="ri-eye-line"></i>
+                </div>
+                <p>Product Views</p>
+                <h2 id="productViews">—</h2>
+                <small>Product view events</small>
+            </div>
+
+            <div class="analytics-card">
+                <div class="analytics-icon green">
+                    <i class="ri-shopping-cart-line"></i>
+                </div>
+                <p>Add to Cart</p>
+                <h2 id="addToCart">—</h2>
+                <small>Cart additions</small>
+            </div>
+
+            <div class="analytics-card">
+                <div class="analytics-icon red">
+                    <i class="ri-error-warning-line"></i>
+                </div>
+                <p>Checkout Failed</p>
+                <h2 id="checkoutFailed">—</h2>
+                <small>Failed checkout events</small>
+            </div>
+
+            <div class="analytics-card">
+                <div class="analytics-icon teal">
+                    <i class="ri-checkbox-circle-line"></i>
+                </div>
+                <p>Successful Orders</p>
+                <h2 id="orderSuccess">—</h2>
+                <small>Confirmed order events</small>
+            </div>
+
+        </section>
+
+        <!-- Customer Journey -->
+        <section class="analytics-section">
+
+            <h3>
+                <i class="ri-route-line"></i>
+                Customer Journey
+            </h3>
+
+            <div class="journey-grid">
+
+                <div class="journey-box">
+                    <span>01</span>
+                    <i class="ri-eye-line"></i>
+                    <h4>Product Views</h4>
+                    <strong id="journeyViews">0</strong>
+                </div>
+
+                <div class="journey-box">
+                    <span>02</span>
+                    <i class="ri-shopping-cart-line"></i>
+                    <h4>Add to Cart</h4>
+                    <strong id="journeyCart">0</strong>
+                </div>
+
+                <div class="journey-box">
+                    <span>03</span>
+                    <i class="ri-secure-payment-line"></i>
+                    <h4>Checkout Started</h4>
+                    <strong id="journeyCheckout">0</strong>
+                </div>
+
+                <div class="journey-box">
+                    <span>04</span>
+                    <i class="ri-checkbox-circle-line"></i>
+                    <h4>Order Success</h4>
+                    <strong id="journeyOrders">0</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Checkout Performance -->
+        <section class="analytics-section">
+
+            <h3>
+                <i class="ri-bar-chart-line"></i>
+                Checkout Performance
+            </h3>
+
+            <div class="performance-row">
+                <span>Checkout Started</span>
+                <strong id="checkoutStarted">0</strong>
+            </div>
+
+            <div class="performance-row">
+                <span>Checkout Failed</span>
+                <strong id="checkoutFailedSmall">0</strong>
+            </div>
+
+            <div class="performance-row">
+                <span>Successful Orders</span>
+                <strong id="ordersSmall">0</strong>
+            </div>
+
+            <p class="last-updated">
+                Last Updated: <span id="lastUpdated">Not loaded</span>
+            </p>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../assets/js/admin-analytics.js"></script>
+
+</body>
+</html>
