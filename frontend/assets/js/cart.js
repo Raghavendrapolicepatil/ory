@@ -15,6 +15,46 @@ function getLatestCart(){
 let cart = getLatestCart();
 
 // ======================================
+// Analytics Tracker
+// ======================================
+
+function trackEvent(eventName, details = {}) {
+
+    try {
+
+        const sessionId = localStorage.getItem("orymart_session") ||
+            (crypto.randomUUID
+                ? crypto.randomUUID()
+                : Date.now().toString());
+
+        localStorage.setItem("orymart_session", sessionId);
+
+        fetch("https://snackible-backend.onrender.com/api/analytics/track", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                event: eventName,
+                sessionId,
+                details,
+                page: window.location.pathname
+            })
+
+        }).catch(error => {
+            console.log("Analytics error:", error);
+        });
+
+    } catch (error) {
+        console.log("Analytics error:", error);
+    }
+
+}
+
+// ======================================
 // Save Cart
 // ======================================
 
@@ -81,6 +121,15 @@ function addToCart(id, name, price, image, weight, isTodayDeal = false){
         });
 
     }
+
+    const updatedProduct = cart.find(item => item.id === id);
+
+    trackEvent("add_to_cart", {
+        productId: id,
+        productName: name,
+        price: price,
+        quantity: updatedProduct ? updatedProduct.qty : 1
+    });
 
     saveCart();
 

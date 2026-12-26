@@ -27,6 +27,7 @@ const uploadRoutes = require("./routes/uploadRoutes");
 const printOrdersRoute = require("./routes/printOrdersRoutes");
 const adminOrderRoutes = require("./routes/adminOrderRoutes");
 const pushRoutes = require("./routes/pushRoutes");
+const analyticsRoutes = require("./routes/analyticsRoutes");
 
 // API Routes
 app.use("/api/products", productRoutes);
@@ -42,6 +43,7 @@ app.use("/api/upload", uploadRoutes);
 app.use("/api/print-upload", printUploadRoutes);
 app.use("/api/print-orders", printOrdersRoute);
 app.use("/api/push", pushRoutes);
+app.use("/api/analytics", analyticsRoutes);
 
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
