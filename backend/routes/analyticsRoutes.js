@@ -1,4 +1,3 @@
-
 const express = require("express");
 const router = express.Router();
 
@@ -10,10 +9,10 @@ const {
 const protect = require("../middleware/authMiddleware");
 const admin = require("../middleware/adminMiddleware");
 
-// Customer event tracking
+// Customer tracking
 router.post("/track", trackEvent);
 
-// Admin-only analytics
+// Admin dashboard
 router.get("/overview", protect, admin, getAnalyticsOverview);
 
 module.exports = router;
