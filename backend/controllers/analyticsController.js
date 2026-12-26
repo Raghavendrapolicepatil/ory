@@ -1,4 +1,14 @@
 const Analytics = require("../models/Analytics");
+
+console.log("ANALYTICS DEBUG:", {
+    resolvedPath: require.resolve("../models/Analytics"),
+    modelName: Analytics.modelName,
+    countDocuments: typeof Analytics.countDocuments,
+    distinct: typeof Analytics.distinct,
+    create: typeof Analytics.create
+});
+
+const Analytics = require("../models/Analytics");
 // ==========================================
 // Track Customer Event
 // ==========================================
