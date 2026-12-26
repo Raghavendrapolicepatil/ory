@@ -1,4 +1,3 @@
-
 const Analytics = require("../models/Analytics");
 // ==========================================
 // Track Customer Event
