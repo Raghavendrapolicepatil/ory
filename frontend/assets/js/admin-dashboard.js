@@ -412,3 +412,42 @@ if (notificationButton) {
 if (notificationButton) {
     notificationButton.addEventListener("click", enablePushNotifications);
 }
+
+
+// ==========================================
+// ORYMART ANALYTICS
+// ==========================================
+
+async function loadAnalytics() {
+
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        console.log("Admin token not found");
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            "https://snackible-backend.onrender.com/api/analytics/overview",
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Analytics loading failed");
+        }
+
+        console.log("ORYMART ANALYTICS:", data);
+
+    } catch (error) {
+        console.error("Analytics Error:", error);
+    }
+}
+
+loadAnalytics();
