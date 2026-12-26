@@ -6,9 +6,7 @@ const Analytics = require("../models/Analytics");
 // ==========================================
 
 const trackEvent = async (req, res) => {
-
     try {
-
         const { event, sessionId, details, page } = req.body;
 
         const allowedEvents = [
@@ -29,8 +27,8 @@ const trackEvent = async (req, res) => {
         }
 
         if (
-            !sessionId ||
             typeof sessionId !== "string" ||
+            !sessionId.trim() ||
             sessionId.length > 100
         ) {
             return res.status(400).json({
@@ -38,40 +36,30 @@ const trackEvent = async (req, res) => {
             });
         }
 
-        const analytics = await Analytics.create({
-
+        await Analytics.create({
             event,
             sessionId,
-
             user: req.user ? req.user._id : null,
-
-            details:
-                details && typeof details === "object"
-                    ? details
-                    : {},
-
-            page:
-                typeof page === "string"
-                    ? page.slice(0, 200)
-                    : ""
-
+            details: details && typeof details === "object" && !Array.isArray(details)
+                ? details
+                : {},
+            page: typeof page === "string"
+                ? page.slice(0, 200)
+                : ""
         });
 
-        res.status(201).json({
+        return res.status(201).json({
             success: true,
             message: "Event tracked"
         });
 
     } catch (error) {
+        console.error("Analytics Track Error:", error);
 
-        console.error("Analytics Error:", error);
-
-        res.status(500).json({
+        return res.status(500).json({
             message: "Analytics tracking failed"
         });
-
     }
-
 };
 
 
@@ -80,35 +68,27 @@ const trackEvent = async (req, res) => {
 // ==========================================
 
 const getAnalyticsOverview = async (req, res) => {
-
     try {
+        const [
+            totalEvents,
+            totalSessions,
+            productViews,
+            addToCart,
+            checkoutStarted,
+            checkoutFailed,
+            orderSuccess
+        ] = await Promise.all([
+            Analytics.countDocuments({}),
+            Analytics.distinct("sessionId"),
+            Analytics.countDocuments({ event: "product_view" }),
+            Analytics.countDocuments({ event: "add_to_cart" }),
+            Analytics.countDocuments({ event: "checkout_started" }),
+            Analytics.countDocuments({ event: "checkout_failed" }),
+            Analytics.countDocuments({ event: "order_success" })
+        ]);
 
-        const totalEvents = await Analytics.countDocuments();
-
-        const totalSessions = await Analytics.distinct("sessionId");
-
-        const addToCart = await Analytics.countDocuments({
-            event: "add_to_cart"
-        });
-
-        const productViews = await Analytics.countDocuments({
-            event: "product_view"
-        });
-
-        const checkoutStarted = await Analytics.countDocuments({
-            event: "checkout_started"
-        });
-
-        const checkoutFailed = await Analytics.countDocuments({
-            event: "checkout_failed"
-        });
-
-        const orderSuccess = await Analytics.countDocuments({
-            event: "order_success"
-        });
-
-        res.json({
-
+        return res.status(200).json({
+            success: true,
             totalEvents,
             totalSessions: totalSessions.length,
             productViews,
@@ -116,19 +96,16 @@ const getAnalyticsOverview = async (req, res) => {
             checkoutStarted,
             checkoutFailed,
             orderSuccess
-
         });
 
     } catch (error) {
-
         console.error("Analytics Overview Error:", error);
 
-        res.status(500).json({
+        return res.status(500).json({
+            success: false,
             message: "Unable to load analytics"
         });
-
     }
-
 };
 
 module.exports = {
