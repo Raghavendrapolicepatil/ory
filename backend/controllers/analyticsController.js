@@ -1,6 +1,5 @@
 
-const Analytics = require("mongoose").model("Analytics");
-
+const Analytics = require("../models/Analytics");
 // ==========================================
 // Track Customer Event
 // ==========================================
