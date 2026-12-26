@@ -72,3 +72,46 @@ console.log(data);
     }
 
 });
+
+
+// ==========================================
+// ORYMART ANALYTICS
+// ==========================================
+
+async function loadAnalytics() {
+
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+        console.log("Admin login required");
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            "https://snackible-backend.onrender.com/api/analytics/overview",
+            {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Analytics loading failed");
+        }
+
+        const data = await response.json();
+
+        console.log("ORYMART ANALYTICS:", data);
+
+    } catch (error) {
+
+        console.error("Analytics Error:", error);
+
+    }
+
+}
+
+loadAnalytics();
