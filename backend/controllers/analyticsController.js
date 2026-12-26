@@ -1,4 +1,4 @@
-const Analytics = requirerequire("../models/Analytics")
+const Analytics = require("../models/Analytics");
 const allowedEvents = [
     "add_to_cart",
     "remove_from_cart",
