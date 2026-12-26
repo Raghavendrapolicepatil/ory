@@ -13,9 +13,7 @@ try {
 }
 
 // Admin Protection
-if (!token || !admin || admin.role !== "admin") {
-    window.location.href = "login.html";
-}
+
 
 function formatNumber(value) {
     return (Number(value) || 0).toLocaleString("en-IN");
