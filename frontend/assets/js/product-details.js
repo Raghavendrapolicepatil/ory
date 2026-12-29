@@ -1359,6 +1359,11 @@ function renderCart(){
     const addBtn =
     document.getElementById("add-cart-btn");
 
+        // Product not loaded yet
+    if (!currentProduct) {
+        return;
+    }
+
     const cartBox =
     document.getElementById("cart-box");
 
