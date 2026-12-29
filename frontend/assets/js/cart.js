@@ -1,14 +1,15 @@
+
 // ======================================
-// Orymart Cart Manager V2
+// Orymart Cart Manager V3 + Analytics
 // ======================================
 
 // Load Latest Cart
-function getLatestCart(){
-
-    return JSON.parse(
-        localStorage.getItem("cart")
-    ) || [];
-
+function getLatestCart() {
+    try {
+        return JSON.parse(localStorage.getItem("cart")) || [];
+    } catch (error) {
+        return [];
+    }
 }
 
 // Global Cart
@@ -18,97 +19,86 @@ let cart = getLatestCart();
 // Analytics Tracker
 // ======================================
 
-function trackEvent(eventName, details = {}) {
+function getAnalyticsSession() {
+    let sessionId = localStorage.getItem("orymart_session");
 
-    try {
-
-        const sessionId = localStorage.getItem("orymart_session") ||
-            (crypto.randomUUID
-                ? crypto.randomUUID()
-                : Date.now().toString());
+    if (!sessionId) {
+        sessionId = window.crypto?.randomUUID?.() ||
+            "ory-" + Date.now() + "-" +
+            Math.random().toString(36).slice(2);
 
         localStorage.setItem("orymart_session", sessionId);
+    }
 
+    return sessionId;
+}
+
+function trackEvent(eventName, details = {}) {
+    try {
         fetch("https://snackible-backend.onrender.com/api/analytics/track", {
-
             method: "POST",
-
             headers: {
                 "Content-Type": "application/json"
             },
-
             body: JSON.stringify({
                 event: eventName,
-                sessionId,
+                sessionId: getAnalyticsSession(),
                 details,
                 page: window.location.pathname
-            })
-
+            }),
+            keepalive: true
         }).catch(error => {
-            console.log("Analytics error:", error);
+            console.warn("Analytics error:", error);
         });
-
     } catch (error) {
-        console.log("Analytics error:", error);
+        console.warn("Analytics error:", error);
     }
-
 }
 
 // ======================================
 // Save Cart
 // ======================================
 
-function saveCart(){
+function saveCart() {
+    localStorage.setItem("cart", JSON.stringify(cart));
 
-    localStorage.setItem(
-        "cart",
-        JSON.stringify(cart)
-    );
-
-    // Notify every page
-    window.dispatchEvent(
-        new Event("cartUpdated")
-    );
+    window.dispatchEvent(new Event("cartUpdated"));
 
     updateCartCount();
 
-    if(typeof refreshFloatingCart==="function"){
-
+    if (typeof refreshFloatingCart === "function") {
         refreshFloatingCart();
-
     }
 
-    if(typeof updateFloatingCart==="function"){
-
+    if (typeof updateFloatingCart === "function") {
         updateFloatingCart();
-
     }
-
 }
 
 // ======================================
 // Add Product
 // ======================================
-function addToCart(id, name, price, image, weight, isTodayDeal = false){
+
+function addToCart(id, name, price, image, weight, isTodayDeal = false) {
 
     cart = getLatestCart();
 
     const product = cart.find(item => item.id === id);
 
-    if(product){
+    if (product) {
 
-        if(isTodayDeal || product.isTodayDeal === true){
+        if (isTodayDeal === true || product.isTodayDeal === true) {
 
             product.isTodayDeal = true;
             product.qty = 1;
 
-        }else{
+        } else {
 
             product.qty++;
 
         }
 
-    }else{
+    } else {
 
         cart.push({
             id,
@@ -125,10 +115,10 @@ function addToCart(id, name, price, image, weight, isTodayDeal = false){
     const updatedProduct = cart.find(item => item.id === id);
 
     trackEvent("add_to_cart", {
-        productId: id,
-        productName: name,
-        price: price,
-        quantity: updatedProduct ? updatedProduct.qty : 1
+        productId: String(id),
+        productName: String(name || "").slice(0, 100),
+        price: Number(price) || 0,
+        quantity: updatedProduct?.qty || 1
     });
 
     saveCart();
@@ -136,180 +126,161 @@ function addToCart(id, name, price, image, weight, isTodayDeal = false){
 }
 
 // ======================================
-// Increase Qty
+// Increase Quantity
 // ======================================
 
-function increaseQty(id){
-
+function increaseQty(id) {
     cart = getLatestCart();
 
     const product = cart.find(item => item.id === id);
+    if (!product) return;
 
-    if(!product) return;
-
-    if(product.isTodayDeal === true){
-
+    if (product.isTodayDeal === true) {
         product.qty = 1;
         saveCart();
         return;
-
     }
 
     product.qty++;
 
-    saveCart();
+    trackEvent("quantity_increased", {
+        productId: String(id),
+        productName: product.name,
+        quantity: product.qty
+    });
 
+    saveCart();
 }
 
 // ======================================
-// Decrease Qty
+// Decrease Quantity
 // ======================================
 
-function decreaseQty(id){
-
+function decreaseQty(id) {
     cart = getLatestCart();
 
-    const product = cart.find(item=>item.id===id);
+    const product = cart.find(item => item.id === id);
+    if (!product) return;
 
-    if(!product) return;
+    if (product.qty <= 1) {
+        removeFromCart(id);
+        return;
+    }
 
     product.qty--;
 
-    if(product.qty<=0){
-
-        removeFromCart(id);
-
-        return;
-
-    }
+    trackEvent("quantity_decreased", {
+        productId: String(id),
+        productName: product.name,
+        quantity: product.qty
+    });
 
     saveCart();
-
 }
 
 // ======================================
 // Remove Product
 // ======================================
 
-function removeFromCart(id){
-
+function removeFromCart(id) {
     cart = getLatestCart();
 
-    cart = cart.filter(item=>item.id!==id);
+    const product = cart.find(item => item.id === id);
+
+    if (!product) return;
+
+    trackEvent("remove_from_cart", {
+        productId: String(id),
+        productName: product.name,
+        quantity: product.qty
+    });
+
+    cart = cart.filter(item => item.id !== id);
 
     saveCart();
-
 }
 
 // ======================================
 // Clear Cart
 // ======================================
 
-function clearCart(){
-
+function clearCart() {
     cart = [];
-
     saveCart();
-
 }
 
 // ======================================
 // Get Cart Items
 // ======================================
 
-function getCartItems(){
-
+function getCartItems() {
     cart = getLatestCart();
-
     return cart;
-
 }
 
 // ======================================
 // Get Product Qty
 // ======================================
 
-function getProductQty(id){
-
+function getProductQty(id) {
     cart = getLatestCart();
 
-    const product = cart.find(item=>item.id===id);
+    const product = cart.find(item => item.id === id);
 
     return product ? product.qty : 0;
-
 }
 
 // ======================================
 // Check In Cart
 // ======================================
 
-function isInCart(id){
-
+function isInCart(id) {
     cart = getLatestCart();
-
-    return cart.some(item=>item.id===id);
-
+    return cart.some(item => item.id === id);
 }
 
 // ======================================
 // Get Total Price
 // ======================================
 
-function getCartTotal(){
-
+function getCartTotal() {
     cart = getLatestCart();
 
-    return cart.reduce((total,item)=>{
-
+    return cart.reduce((total, item) => {
         return total + (item.price * item.qty);
-
-    },0);
-
+    }, 0);
 }
 
 // ======================================
 // Update Cart Badge
 // ======================================
 
-function updateCartCount(){
-
+function updateCartCount() {
     cart = getLatestCart();
 
     const badge = document.getElementById("cart-count");
+    if (!badge) return;
 
-    if(!badge) return;
-
-    const totalItems = cart.reduce((sum,item)=>{
-
+    const totalItems = cart.reduce((sum, item) => {
         return sum + item.qty;
-
-    },0);
+    }, 0);
 
     badge.textContent = totalItems;
 
-    badge.style.display =
-        totalItems > 0 ? "flex" : "none";
-
+    badge.style.display = totalItems > 0 ? "flex" : "none";
 }
 
 // ======================================
 // Auto Sync
 // ======================================
 
-// Page Load
 document.addEventListener("DOMContentLoaded", () => {
-
     cart = getLatestCart();
-
     updateCartCount();
-
 });
 
-// Browser Back
 window.addEventListener("pageshow", () => {
-
     cart = getLatestCart();
-
     updateCartCount();
 
     if (typeof refreshFloatingCart === "function") {
@@ -325,35 +296,20 @@ window.addEventListener("pageshow", () => {
         typeof allProducts !== "undefined" &&
         Array.isArray(allProducts)
     ) {
-
         allProducts.forEach(product => {
             refreshProduct(product.id);
         });
-
     }
-
-}); // ✅ Ye closing missing thi
-
-// ======================================
-// Same Tab Sync
-// ======================================
-
-window.addEventListener("cartUpdated", () => {
-
-    cart = getLatestCart();
-
-    updateCartCount();
-
 });
 
-// ======================================
-// Other Tabs Sync
-// ======================================
-
-window.addEventListener("storage", () => {
-
+// Same Tab Sync
+window.addEventListener("cartUpdated", () => {
     cart = getLatestCart();
-
     updateCartCount();
+});
 
+// Other Tabs Sync
+window.addEventListener("storage", () => {
+    cart = getLatestCart();
+    updateCartCount();
 });
