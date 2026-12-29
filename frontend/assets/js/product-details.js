@@ -1449,10 +1449,12 @@ if (qtyText) {
 
 }
 // ==========================================
-// ADD
+// ADD CURRENT PRODUCT
 // ==========================================
 
 function addCurrentProduct(){
+
+    if (!currentProduct) return;
 
     const variantId = currentVariant
         ? currentProduct.id + "-" + currentVariant.name
@@ -1470,26 +1472,20 @@ function addCurrentProduct(){
         ? currentVariant.weight
         : currentProduct.weight;
 
-   function plusRelatedProduct(id){
-
-    const product = allProducts.find(item => item.id === id);
-
-    if (!product) return;
-
-    if (product.todayDeal === true) {
-        showToast("Today's Deal: Only 1 quantity allowed");
-        return;
-    }
-
-    increaseQty(id);
-
-    renderRelatedProducts();
-    updateFloatingCart();
-
-}
+    // Actually save product in cart
+    addToCart(
+        variantId,
+        currentProduct.name,
+        productPrice,
+        productImage,
+        productWeight,
+        currentProduct.todayDeal === true
+    );
 
     renderCart();
+
     refreshFloatingCart();
+
     updateBottomPrice();
 
     showToast("Added to Cart");
