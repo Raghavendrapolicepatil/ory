@@ -538,12 +538,12 @@ function loadCheckout() {
 
                     </span>
 
-                    <button class="qty-btn"
-                        onclick="increaseQtyCheckout(${index})">
-
-                        +
-
-                    </button>
+                    ${item.isTodayDeal === true ? "" : `
+    <button class="qty-btn"
+        onclick="increaseQtyCheckout(${index})">
+        +
+    </button>
+`}
 
                 </div>
 
@@ -650,7 +650,6 @@ printCart.forEach((cartItem, cartIndex) => {
     footerTotal.textContent = "₹" + finalTotal;
 
 }
-
 // ==========================================
 // Increase Quantity
 // ==========================================
@@ -659,6 +658,20 @@ function increaseQtyCheckout(index) {
 
     const cart = JSON.parse(localStorage.getItem("cart")) || [];
 
+    if (!cart[index]) return;
+
+    // Today's Deal: Maximum 1 quantity
+    if (cart[index].isTodayDeal === true) {
+
+        cart[index].qty = 1;
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        loadCheckout();
+        return;
+    }
+
+    // Normal product
     cart[index].qty++;
 
     localStorage.setItem(
@@ -667,7 +680,7 @@ function increaseQtyCheckout(index) {
     );
 
     loadCheckout();
-    
+
     checkEmptyCheckout();
 
 }
