@@ -1436,9 +1436,11 @@ if (plusBtn) {
         currentProduct.todayDeal === true ? "none" : "flex";
 }
 
-    document.getElementById(
-        "product-qty"
-    ).textContent=qty;
+   const qtyText = document.getElementById("product-qty");
+
+if (qtyText) {
+    qtyText.textContent = qty;
+}
 
 }
 // ==========================================
