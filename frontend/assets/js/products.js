@@ -339,12 +339,12 @@ function renderCartButton(product){
 
         <button
        ${product.todayDeal === true ? "" : `
-<button
-    type="button"
-    aria-label="Increase ${product.name} quantity"
-    onclick="plusProduct(${product.id})">
-    <i class="ri-add-line" aria-hidden="true"></i>
-</button>
+    <button
+        type="button"
+        aria-label="Increase ${product.name} quantity"
+        onclick="plusProduct(${product.id})">
+        <i class="ri-add-line" aria-hidden="true"></i>
+    </button>
 `}
 
     </div>
