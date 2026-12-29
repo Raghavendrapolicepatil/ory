@@ -2661,3 +2661,20 @@ SCROLLBAR
         font-size:15px;
     }
 }
+
+#plus-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+    font-size: 32px;
+    text-align: center;
+}
+
+#plus-btn i,
+#plus-btn span {
+    line-height: 1;
+    margin: 0;
+    padding: 0;
+}
