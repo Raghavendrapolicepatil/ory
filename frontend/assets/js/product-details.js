@@ -1427,17 +1427,23 @@ getProductQty(getCurrentCartId());
 
     buyBtn.style.display="flex";
 
+    // Today's Deal: Hide Plus Button
+
+const plusBtn = document.getElementById("plus-btn");
+
+if (plusBtn) {
+    plusBtn.style.display =
+        currentProduct.todayDeal === true ? "none" : "flex";
+}
+
     document.getElementById(
         "product-qty"
     ).textContent=qty;
 
 }
-
 // ==========================================
 // ADD
 // ==========================================
-
-
 
 function addCurrentProduct(){
 
@@ -1457,39 +1463,58 @@ function addCurrentProduct(){
         ? currentVariant.weight
         : currentProduct.weight;
 
-    addToCart(
-        variantId,
-        currentProduct.name,
-        productPrice,
-        productImage,
-        productWeight
-    );
+   function plusRelatedProduct(id){
+
+    const product = allProducts.find(item => item.id === id);
+
+    if (!product) return;
+
+    if (product.todayDeal === true) {
+        showToast("Today's Deal: Only 1 quantity allowed");
+        return;
+    }
+
+    increaseQty(id);
+
+    renderRelatedProducts();
+    updateFloatingCart();
+
+}
 
     renderCart();
     refreshFloatingCart();
     updateBottomPrice();
+
     showToast("Added to Cart");
 
 }
+
+
+// ==========================================
+// GET CURRENT CART ID
+// ==========================================
+
+function getCurrentCartId() {
+
+    return currentVariant
+        ? currentProduct.id + "-" + currentVariant.name
+        : currentProduct.id;
+
+}
+
 // ==========================================
 // PLUS
 // ==========================================
 
-function getCurrentCartId() {
-
-    return currentVariant
-        ? currentProduct.id + "-" + currentVariant.name
-        : currentProduct.id;
-
-}
-
-function getCurrentCartId() {
-    return currentVariant
-        ? currentProduct.id + "-" + currentVariant.name
-        : currentProduct.id;
-}
-
 function plusCurrentProduct(){
+
+    // Today's Deal: Maximum quantity 1
+    if (currentProduct.todayDeal === true) {
+
+        showToast("Today's Deal: Only 1 quantity allowed");
+
+        return;
+    }
 
     increaseQty(getCurrentCartId());
 
@@ -1498,7 +1523,6 @@ function plusCurrentProduct(){
     updateBottomPrice();
 
 }
-
 // ==========================================
 // MINUS
 // ==========================================
@@ -1741,17 +1765,21 @@ ${
     `
     :
     `
-    <div class="quantity-control">
-        <button onclick="event.stopPropagation();minusRelatedProduct(${product.id})">
-            <i class="ri-subtract-line"></i>
-        </button>
+<div class="quantity-control">
 
-        <span>${getProductQty(product.id)}</span>
+    <button onclick="event.stopPropagation();minusRelatedProduct(${product.id})">
+        <i class="ri-subtract-line"></i>
+    </button>
 
+    <span>${getProductQty(product.id)}</span>
+
+    ${product.todayDeal === true ? "" : `
         <button onclick="event.stopPropagation();plusRelatedProduct(${product.id})">
             <i class="ri-add-line"></i>
         </button>
-    </div>
+    `}
+
+</div>
     `
 }
 
