@@ -1,4 +1,57 @@
 
+/* =========================================
+   ORYMART CUSTOMER ANALYTICS
+   Complete Admin Analytics Stylesheet
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+/* Main Layout */
+
+.content {
+    min-width: 0;
+    width: 100%;
+    padding: 25px;
+    overflow-x: hidden;
+}
+
+.content h1,
+.content h2,
+.content h3,
+.content h4,
+.content p {
+    margin-top: 0;
+}
+
+/* =========================================
+   TOPBAR
+========================================= */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.topbar h2 {
+    font-size: 21px;
+    color: #26352b;
+    margin: 0;
+}
+
+.topbar span {
+    color: #777;
+    font-size: 13px;
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
 .analytics-heading {
     display: flex;
     justify-content: space-between;
@@ -8,23 +61,33 @@
 }
 
 .analytics-heading h1 {
-    font-size: 23px;
-    margin-bottom: 6px;
+    font-size: 25px;
+    color: #202c24;
+    margin: 0 0 7px;
 }
 
 .analytics-heading p {
     color: #858b98;
     font-size: 13px;
+    margin: 0;
 }
 
 .analytics-heading button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     background: #168b60;
     color: white;
     border: none;
     border-radius: 8px;
-    padding: 12px 17px;
+    padding: 12px 18px;
     cursor: pointer;
     font-weight: 600;
+    white-space: nowrap;
+}
+
+.analytics-heading button:hover {
+    background: #10764f;
 }
 
 .analytics-heading button:disabled {
@@ -32,124 +95,9 @@
     cursor: wait;
 }
 
-.analytics-cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 17px;
-}
-
-.analytics-card {
-    background: #fff;
-    padding: 22px;
-    border-radius: 12px;
-    border: 1px solid #edf0f4;
-}
-
-.analytics-card p {
-    font-size: 13px;
-    color: #687386;
-    margin-bottom: 8px;
-}
-
-.analytics-card h2 {
-    font-size: 30px;
-    margin-bottom: 7px;
-    color: #202938;
-}
-
-.analytics-card small {
-    color: #969eaa;
-    font-size: 11px;
-}
-
-.analytics-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    display: grid;
-    place-items: center;
-    font-size: 21px;
-    margin-bottom: 15px;
-}
-
-.purple { background: #f0eaff; color: #8155d9; }
-.blue { background: #e7f1ff; color: #3478db; }
-.orange { background: #fff0dd; color: #e18b20; }
-.green { background: #e3f7eb; color: #15965a; }
-.red { background: #ffebeb; color: #dc4b4b; }
-.teal { background: #e1f7f5; color: #159b91; }
-
-.analytics-section {
-    background: white;
-    padding: 23px;
-    border-radius: 12px;
-    margin-top: 22px;
-    border: 1px solid #edf0f4;
-}
-
-.analytics-section h3 {
-    font-size: 17px;
-    margin-bottom: 22px;
-}
-
-.analytics-section h3 i {
-    margin-right: 7px;
-    color: #168b60;
-}
-
-.journey-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 13px;
-}
-
-.journey-box {
-    background: #f8fafc;
-    border-radius: 10px;
-    padding: 18px;
-    position: relative;
-}
-
-.journey-box span {
-    font-size: 11px;
-    color: #a0a8b5;
-}
-
-.journey-box i {
-    display: block;
-    font-size: 22px;
-    color: #168b60;
-    margin: 13px 0;
-}
-
-.journey-box h4 {
-    font-size: 12px;
-    color: #687386;
-}
-
-.journey-box strong {
-    display: block;
-    font-size: 23px;
-    margin-top: 8px;
-}
-
-.performance-row {
-    display: flex;
-    justify-content: space-between;
-    padding: 16px 0;
-    border-bottom: 1px solid #edf0f4;
-    font-size: 13px;
-}
-
-.performance-row strong {
-    font-size: 16px;
-}
-
-.last-updated {
-    margin-top: 20px;
-    font-size: 11px;
-    color: #9099a7;
-}
+/* =========================================
+   ERROR MESSAGE
+========================================= */
 
 .error-message {
     background: #fff0f0;
@@ -161,303 +109,508 @@
     font-size: 13px;
 }
 
-@media(max-width: 900px) {
-    .analytics-cards {
-        grid-template-columns: repeat(2, 1fr);
-    }
+/* =========================================
+   ANALYTICS FILTER
+========================================= */
 
-    .journey-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media(max-width: 550px) {
-    .analytics-heading {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .analytics-cards {
-        gap: 10px;
-    }
-
-    .analytics-card {
-        padding: 15px;
-    }
-
-    .analytics-card h2 {
-        font-size: 25px;
-    }
-
-    .analytics-section {
-        padding: 16px;
-    }
-
-    .journey-grid {
-        gap: 9px;
-    }
-
-    .journey-box {
-        padding: 13px;
-    }
-}
-
-
-/* Analytics Filters */
 .analytics-filter {
+    width: 100%;
     background: #fff;
     padding: 22px;
     border-radius: 12px;
     margin: 20px 0;
+    border: 1px solid #edf0f4;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 20px;
     flex-wrap: wrap;
-    gap: 15px;
 }
 
-.filter-heading h3,
-.history-heading h3 {
-    margin: 0 0 6px;
+.filter-heading {
+    flex: 1;
+    min-width: 180px;
+}
+
+.filter-heading h3 {
+    font-size: 17px;
     color: #183b24;
+    margin: 0 0 6px;
 }
 
-.filter-heading p,
+.filter-heading p {
+    color: #888;
+    font-size: 13px;
+    margin: 0;
+}
+
+.filter-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-controls select,
+.filter-controls input {
+    height: 42px;
+    min-width: 140px;
+    padding: 0 13px;
+    border: 1px solid #e1e5e9;
+    border-radius: 7px;
+    background: #fff;
+    color: #303b33;
+    font-size: 13px;
+    outline: none;
+}
+
+.filter-controls select:focus,
+.filter-controls input:focus {
+    border-color: #168b60;
+}
+
+.filter-controls button,
+.history-heading button {
+    height: 42px;
+    padding: 0 17px;
+    background: #168b60;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.filter-controls button:hover,
+.history-heading button:hover {
+    background: #10764f;
+}
+
+/* =========================================
+   ANALYTICS CARDS
+========================================= */
+
+.analytics-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+    width: 100%;
+    margin-bottom: 22px;
+}
+
+.analytics-card {
+    background: #fff;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #edf0f4;
+    min-width: 0;
+    transition: .2s ease;
+}
+
+.analytics-card:hover {
+    border-color: #cde7d7;
+    transform: translateY(-2px);
+}
+
+.analytics-card p {
+    font-size: 13px;
+    color: #687386;
+    margin: 0 0 8px;
+}
+
+.analytics-card h2 {
+    font-size: 30px;
+    margin: 0 0 7px;
+    color: #202938;
+}
+
+.analytics-card small {
+    color: #969eaa;
+    font-size: 11px;
+}
+
+.analytics-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.purple {
+    background: #f0eaff;
+    color: #8155d9;
+}
+
+.blue {
+    background: #e7f1ff;
+    color: #3478db;
+}
+
+.orange {
+    background: #fff0dd;
+    color: #e18b20;
+}
+
+.green {
+    background: #e3f7eb;
+    color: #15965a;
+}
+
+.red {
+    background: #ffebeb;
+    color: #dc4b4b;
+}
+
+.teal {
+    background: #e1f7f5;
+    color: #159b91;
+}
+
+/* =========================================
+   GENERAL ANALYTICS SECTION
+========================================= */
+
+.analytics-section {
+    width: 100%;
+    background: #fff;
+    padding: 23px;
+    border-radius: 12px;
+    margin: 20px 0;
+    border: 1px solid #edf0f4;
+}
+
+.analytics-section h3 {
+    font-size: 17px;
+    color: #26352b;
+    margin: 0 0 20px;
+}
+
+.analytics-section h3 i {
+    margin-right: 7px;
+    color: #168b60;
+}
+
+/* =========================================
+   DAILY COMPARISON
+========================================= */
+
+.comparison-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    width: 100%;
+}
+
+.comparison-card {
+    min-width: 0;
+    background: #f8fafc;
+    border: 1px solid #edf0f4;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.comparison-card span {
+    display: block;
+    color: #777;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.comparison-card h2 {
+    font-size: 27px;
+    margin: 12px 0 0;
+    color: #168b60;
+}
+
+/* =========================================
+   CUSTOMER JOURNEY
+========================================= */
+
+.journey-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+    width: 100%;
+}
+
+.journey-box {
+    background: #f8fafc;
+    border: 1px solid #edf0f4;
+    border-radius: 10px;
+    padding: 18px;
+    position: relative;
+    min-width: 0;
+}
+
+.journey-box span {
+    font-size: 11px;
+    color: #a0a8b5;
+}
+
+.journey-box i {
+    display: block;
+    font-size: 23px;
+    color: #168b60;
+    margin: 13px 0;
+}
+
+.journey-box h4 {
+    font-size: 12px;
+    color: #687386;
+    margin: 0;
+}
+
+.journey-box strong {
+    display: block;
+    font-size: 25px;
+    margin-top: 9px;
+    color: #202938;
+}
+
+/* =========================================
+   CHECKOUT PERFORMANCE
+========================================= */
+
+.performance-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid #edf0f4;
+    font-size: 13px;
+    color: #687386;
+}
+
+.performance-row strong {
+    font-size: 17px;
+    color: #202938;
+}
+
+.last-updated {
+    margin: 20px 0 0;
+    font-size: 11px;
+    color: #9099a7;
+}
+
+/* =========================================
+   DAILY HISTORY
+========================================= */
+
+.history-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.history-heading h3 {
+    color: #26352b;
+    font-size: 17px;
+    margin: 0 0 6px;
+}
+
 .history-heading p {
     margin: 0;
     color: #888;
     font-size: 13px;
 }
 
-.filter-controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.filter-controls select,
-.filter-controls input {
-    padding: 11px;
-    border: 1px solid #ddd;
-    border-radius: 7px;
-}
-
-.filter-controls button,
 .history-heading button {
-    background: #176b35;
-    color: white;
-    border: none;
-    padding: 11px 16px;
-    border-radius: 7px;
-    cursor: pointer;
-}
-
-/* Comparison Cards */
-.comparison-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 15px;
-}
-
-.comparison-card {
-    background: #fff;
-    border-radius: 12px;
-    padding: 20px;
-}
-
-.comparison-card span {
-    color: #777;
-    font-size: 13px;
-}
-
-.comparison-card h2 {
-    margin: 12px 0 0;
-    color: #176b35;
-}
-
-/* History Table */
-.history-heading {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 18px;
+    gap: 7px;
 }
 
 .history-table-wrapper {
     width: 100%;
     overflow-x: auto;
+    border: 1px solid #edf0f4;
+    border-radius: 8px;
 }
 
 .analytics-history-table {
     width: 100%;
+    min-width: 850px;
     border-collapse: collapse;
-    background: #fff;
-    min-width: 750px;
+    background: white;
+}
+
+.analytics-history-table th {
+    background: #f4f8f5;
+    color: #31583b;
+    font-weight: 600;
+    white-space: nowrap;
 }
 
 .analytics-history-table th,
 .analytics-history-table td {
-    padding: 14px;
+    padding: 15px 13px;
     text-align: left;
-    border-bottom: 1px solid #eee;
-    font-size: 13px;
-}
-
-.analytics-history-table th {
-    background: #f5f8f5;
-    color: #31583b;
+    border-bottom: 1px solid #edf0f4;
+    font-size: 12px;
 }
 
 .analytics-history-table td {
     color: #444;
 }
 
+.analytics-history-table tbody tr:hover {
+    background: #f8fbf9;
+}
+
+.analytics-history-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
 .analytics-history-table button {
-    background: #176b35;
+    background: #168b60;
     color: white;
     border: none;
-    padding: 7px 12px;
+    padding: 8px 12px;
     border-radius: 5px;
     cursor: pointer;
 }
 
-@media (max-width: 768px) {
-    .comparison-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .analytics-filter {
-        align-items: stretch;
-    }
-
-    .filter-controls {
-        width: 100%;
-    }
+.analytics-history-table button:hover {
+    background: #10764f;
 }
 
-@media (max-width: 420px) {
-    .comparison-grid {
-        grid-template-columns: 1fr;
-    }
+/* =========================================
+   TABLE EMPTY STATE
+========================================= */
+
+.analytics-history-table td[colspan] {
+    text-align: center;
+    padding: 30px 15px;
+    color: #9299a3;
 }
 
+/* =========================================
+   TABLE SCROLLBAR
+========================================= */
 
-/* ===== ORYMART ANALYTICS LAYOUT FIX ===== */
-
-.content {
-    min-width: 0;
-    overflow-x: hidden;
+.history-table-wrapper::-webkit-scrollbar {
+    height: 7px;
 }
 
-.analytics-heading {
-    margin: 20px 0 !important;
+.history-table-wrapper::-webkit-scrollbar-track {
+    background: #f1f1f1;
 }
 
-.analytics-filter {
-    width: 100%;
-    box-sizing: border-box;
-    margin: 20px 0 !important;
-    padding: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-}
-
-.filter-heading {
-    flex: 1;
-}
-
-.filter-controls {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.filter-controls select,
-.filter-controls input {
-    min-height: 42px;
-    background: #fff;
-    color: #253329;
-    font-size: 13px;
-}
-
-.analytics-section {
-    width: 100%;
-    box-sizing: border-box;
-    margin: 18px 0 !important;
-    padding: 20px !important;
-}
-
-.comparison-grid {
-    display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 15px;
-    width: 100%;
-}
-
-.comparison-card {
-    min-width: 0;
-    box-sizing: border-box;
-    border: 1px solid #edf0f4;
-    background: #f8fafc;
-    padding: 18px;
+.history-table-wrapper::-webkit-scrollbar-thumb {
+    background: #b8c9bd;
     border-radius: 10px;
 }
 
-.comparison-card h2 {
-    font-size: 26px;
-    margin-top: 12px;
-    color: #168b60;
-}
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
 
-.history-heading {
-    margin-bottom: 20px;
-}
+@media (max-width: 1100px) {
 
-.history-table-wrapper {
-    width: 100%;
-    overflow-x: auto;
-}
+    .content {
+        padding: 20px;
+    }
 
-.analytics-history-table {
-    min-width: 850px;
-    width: 100%;
-}
+    .analytics-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 
-.analytics-history-table th {
-    white-space: nowrap;
-}
-
-.analytics-history-table td {
-    white-space: nowrap;
-}
-
-@media(max-width: 1000px) {
     .comparison-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .journey-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-@media(max-width: 600px) {
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .content {
+        padding: 14px;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .analytics-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        margin: 20px 0;
+    }
+
+    .analytics-heading h1 {
+        font-size: 21px;
+    }
+
+    .analytics-heading button {
+        width: 100%;
+        justify-content: center;
+    }
+
     .analytics-filter {
+        padding: 16px;
         align-items: stretch;
         flex-direction: column;
     }
 
     .filter-controls {
         width: 100%;
-        flex-direction: column;
-        align-items: stretch;
+        display: grid;
+        grid-template-columns: 1fr;
     }
 
     .filter-controls select,
     .filter-controls input,
     .filter-controls button {
         width: 100%;
-        box-sizing: border-box;
+        min-width: 0;
+    }
+
+    .analytics-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .analytics-card {
+        padding: 14px;
+    }
+
+    .analytics-card h2 {
+        font-size: 23px;
+    }
+
+    .analytics-card p {
+        font-size: 12px;
+    }
+
+    .analytics-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+
+    .analytics-section {
+        padding: 16px;
+        margin: 15px 0;
+    }
+
+    .analytics-section h3 {
+        font-size: 15px;
     }
 
     .comparison-grid {
@@ -472,4 +625,56 @@
     .comparison-card h2 {
         font-size: 22px;
     }
+
+    .comparison-card span {
+        font-size: 11px;
+    }
+
+    .journey-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .journey-box {
+        padding: 13px;
+    }
+
+    .journey-box strong {
+        font-size: 21px;
+    }
+
+    .history-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .history-heading button {
+        width: 100%;
+        justify-content: center;
+    }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+    .content {
+        padding: 10px;
+    }
+
+    .analytics-cards,
+    .comparison-grid,
+    .journey-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-card,
+    .comparison-card,
+    .journey-box {
+        padding: 15px;
+    }
+
 }
