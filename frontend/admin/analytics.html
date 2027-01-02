@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,7 +18,7 @@
 
 <div class="admin">
 
-    <!-- Sidebar -->
+    <!-- SIDEBAR -->
     <aside class="sidebar">
 
         <div class="logo">Orymart</div>
@@ -91,16 +92,23 @@
 
     </aside>
 
-    <!-- Main Content -->
+
+    <!-- MAIN CONTENT -->
     <main class="content">
 
+        <!-- TOPBAR -->
         <div class="topbar">
+
             <h2>Customer Analytics</h2>
+
             <span>Welcome Admin 👋</span>
+
         </div>
 
-        <!-- Page Heading -->
+
+        <!-- PAGE HEADING -->
         <section class="analytics-heading">
+
             <div>
                 <h1>Customer Behaviour</h1>
                 <p>Understand how customers use Orymart.</p>
@@ -110,70 +118,149 @@
                 <i class="ri-refresh-line"></i>
                 Refresh
             </button>
+
         </section>
 
+
+        <!-- ERROR MESSAGE -->
         <div id="errorMessage" class="error-message" hidden></div>
 
-        <!-- Analytics Cards -->
+
+        <!-- DATE FILTER -->
+        <section class="analytics-filter">
+
+            <div class="filter-heading">
+
+                <h3>Analytics Overview</h3>
+
+                <p>Track customer activity by date.</p>
+
+            </div>
+
+            <div class="filter-controls">
+
+                <select id="analyticsPeriod">
+
+                    <option value="today">Today</option>
+                    <option value="yesterday">Yesterday</option>
+                    <option value="7days">Last 7 Days</option>
+                    <option value="30days">Last 30 Days</option>
+                    <option value="all">All Time</option>
+                    <option value="custom">Custom Date</option>
+
+                </select>
+
+                <input
+                    type="date"
+                    id="analyticsDate"
+                    hidden
+                >
+
+                <button id="applyFilterBtn">
+                    Apply Filter
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANALYTICS CARDS -->
         <section class="analytics-cards">
 
             <div class="analytics-card">
+
                 <div class="analytics-icon purple">
                     <i class="ri-pulse-line"></i>
                 </div>
+
                 <p>Total Events</p>
+
                 <h2 id="totalEvents">—</h2>
+
                 <small>Recorded activities</small>
+
             </div>
 
+
             <div class="analytics-card">
+
                 <div class="analytics-icon blue">
                     <i class="ri-user-line"></i>
                 </div>
+
                 <p>Customer Sessions</p>
+
                 <h2 id="totalSessions">—</h2>
+
                 <small>Unique sessions</small>
+
             </div>
 
+
             <div class="analytics-card">
+
                 <div class="analytics-icon orange">
                     <i class="ri-eye-line"></i>
                 </div>
+
                 <p>Product Views</p>
+
                 <h2 id="productViews">—</h2>
+
                 <small>Product view events</small>
+
             </div>
 
+
             <div class="analytics-card">
+
                 <div class="analytics-icon green">
                     <i class="ri-shopping-cart-line"></i>
                 </div>
+
                 <p>Add to Cart</p>
+
                 <h2 id="addToCart">—</h2>
+
                 <small>Cart additions</small>
+
             </div>
 
+
             <div class="analytics-card">
+
                 <div class="analytics-icon red">
                     <i class="ri-error-warning-line"></i>
                 </div>
+
                 <p>Checkout Failed</p>
+
                 <h2 id="checkoutFailed">—</h2>
+
                 <small>Failed checkout events</small>
+
             </div>
 
+
             <div class="analytics-card">
+
                 <div class="analytics-icon teal">
                     <i class="ri-checkbox-circle-line"></i>
                 </div>
+
                 <p>Successful Orders</p>
+
                 <h2 id="orderSuccess">—</h2>
+
                 <small>Confirmed order events</small>
+
             </div>
 
         </section>
 
-        <!-- Customer Journey -->
+
+        <!-- CUSTOMER JOURNEY -->
         <section class="analytics-section">
 
             <h3>
@@ -184,38 +271,62 @@
             <div class="journey-grid">
 
                 <div class="journey-box">
+
                     <span>01</span>
+
                     <i class="ri-eye-line"></i>
+
                     <h4>Product Views</h4>
+
                     <strong id="journeyViews">0</strong>
+
                 </div>
 
+
                 <div class="journey-box">
+
                     <span>02</span>
+
                     <i class="ri-shopping-cart-line"></i>
+
                     <h4>Add to Cart</h4>
+
                     <strong id="journeyCart">0</strong>
+
                 </div>
 
+
                 <div class="journey-box">
+
                     <span>03</span>
+
                     <i class="ri-secure-payment-line"></i>
+
                     <h4>Checkout Started</h4>
+
                     <strong id="journeyCheckout">0</strong>
+
                 </div>
 
+
                 <div class="journey-box">
+
                     <span>04</span>
+
                     <i class="ri-checkbox-circle-line"></i>
+
                     <h4>Order Success</h4>
+
                     <strong id="journeyOrders">0</strong>
+
                 </div>
 
             </div>
 
         </section>
 
-        <!-- Checkout Performance -->
+
+        <!-- CHECKOUT PERFORMANCE -->
         <section class="analytics-section">
 
             <h3>
@@ -224,123 +335,178 @@
             </h3>
 
             <div class="performance-row">
+
                 <span>Checkout Started</span>
+
                 <strong id="checkoutStarted">0</strong>
+
             </div>
 
+
             <div class="performance-row">
+
                 <span>Checkout Failed</span>
+
                 <strong id="checkoutFailedSmall">0</strong>
+
             </div>
 
+
             <div class="performance-row">
+
                 <span>Successful Orders</span>
+
                 <strong id="ordersSmall">0</strong>
+
             </div>
+
 
             <p class="last-updated">
-                Last Updated: <span id="lastUpdated">Not loaded</span>
+
+                Last Updated:
+
+                <span id="lastUpdated">Not loaded</span>
+
             </p>
 
         </section>
+
+
+        <!-- DAILY PERFORMANCE COMPARISON -->
+        <section class="analytics-section">
+
+            <h3>
+                <i class="ri-calendar-line"></i>
+                Daily Performance Comparison
+            </h3>
+
+            <div class="comparison-grid">
+
+                <div class="comparison-card">
+
+                    <span>Today's Events</span>
+
+                    <h2 id="todayEvents">—</h2>
+
+                </div>
+
+
+                <div class="comparison-card">
+
+                    <span>Yesterday's Events</span>
+
+                    <h2 id="yesterdayEvents">—</h2>
+
+                </div>
+
+
+                <div class="comparison-card">
+
+                    <span>Today's Orders</span>
+
+                    <h2 id="todayOrders">—</h2>
+
+                </div>
+
+
+                <div class="comparison-card">
+
+                    <span>Yesterday's Orders</span>
+
+                    <h2 id="yesterdayOrders">—</h2>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DAILY ANALYTICS HISTORY -->
+        <section class="analytics-section">
+
+            <div class="history-heading">
+
+                <div>
+
+                    <h3>
+                        <i class="ri-history-line"></i>
+                        Daily Analytics History
+                    </h3>
+
+                    <p>
+                        View previously recorded daily customer activity.
+                    </p>
+
+                </div>
+
+                <button id="historyRefreshBtn">
+
+                    <i class="ri-refresh-line"></i>
+
+                    Refresh History
+
+                </button>
+
+            </div>
+
+
+            <div class="history-table-wrapper">
+
+                <table class="analytics-history-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Date</th>
+
+                            <th>Events</th>
+
+                            <th>Sessions</th>
+
+                            <th>Product Views</th>
+
+                            <th>Add to Cart</th>
+
+                            <th>Checkout</th>
+
+                            <th>Orders</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="analyticsHistoryBody">
+
+                        <tr>
+
+                            <td colspan="8">
+                                Loading daily reports...
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
 
     </main>
 
 </div>
 
 
-<!-- Analytics Date Filter -->
-<section class="analytics-filter">
-    <div class="filter-heading">
-        <h3>Analytics Overview</h3>
-        <p>Track customer activity by date.</p>
-    </div>
-
-    <div class="filter-controls">
-        <select id="analyticsPeriod">
-            <option value="today">Today</option>
-            <option value="yesterday">Yesterday</option>
-            <option value="7days">Last 7 Days</option>
-            <option value="30days">Last 30 Days</option>
-            <option value="all">All Time</option>
-            <option value="custom">Custom Date</option>
-        </select>
-
-        <input type="date" id="analyticsDate" hidden>
-
-        <button id="applyFilterBtn">
-            Apply Filter
-        </button>
-    </div>
-</section>
-
-<!-- Previous Day Comparison -->
-<section class="analytics-section">
-    <h3>Daily Performance Comparison</h3>
-
-    <div class="comparison-grid">
-        <div class="comparison-card">
-            <span>Today's Events</span>
-            <h2 id="todayEvents">—</h2>
-        </div>
-
-        <div class="comparison-card">
-            <span>Yesterday's Events</span>
-            <h2 id="yesterdayEvents">—</h2>
-        </div>
-
-        <div class="comparison-card">
-            <span>Today's Orders</span>
-            <h2 id="todayOrders">—</h2>
-        </div>
-
-        <div class="comparison-card">
-            <span>Yesterday's Orders</span>
-            <h2 id="yesterdayOrders">—</h2>
-        </div>
-    </div>
-</section>
-
-<!-- Daily Analytics History -->
-<section class="analytics-section">
-    <div class="history-heading">
-        <div>
-            <h3>Daily Analytics History</h3>
-            <p>Previously recorded customer activity.</p>
-        </div>
-
-        <button id="historyRefreshBtn">
-            <i class="ri-refresh-line"></i>
-            Refresh History
-        </button>
-    </div>
-
-    <div class="history-table-wrapper">
-        <table class="analytics-history-table">
-            <thead>
-                <tr>
-                    <th>Date</th>
-                    <th>Events</th>
-                    <th>Sessions</th>
-                    <th>Product Views</th>
-                    <th>Add to Cart</th>
-                    <th>Checkout</th>
-                    <th>Orders</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-
-            <tbody id="analyticsHistoryBody">
-                <tr>
-                    <td colspan="8">Loading daily reports...</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-</section>
-
-
+<!-- JAVASCRIPT -->
 <script src="../assets/js/admin-analytics.js"></script>
 
 </body>
+
 </html>
