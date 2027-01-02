@@ -342,3 +342,134 @@
         grid-template-columns: 1fr;
     }
 }
+
+
+/* ===== ORYMART ANALYTICS LAYOUT FIX ===== */
+
+.content {
+    min-width: 0;
+    overflow-x: hidden;
+}
+
+.analytics-heading {
+    margin: 20px 0 !important;
+}
+
+.analytics-filter {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 20px 0 !important;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.filter-heading {
+    flex: 1;
+}
+
+.filter-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-controls select,
+.filter-controls input {
+    min-height: 42px;
+    background: #fff;
+    color: #253329;
+    font-size: 13px;
+}
+
+.analytics-section {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 18px 0 !important;
+    padding: 20px !important;
+}
+
+.comparison-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    width: 100%;
+}
+
+.comparison-card {
+    min-width: 0;
+    box-sizing: border-box;
+    border: 1px solid #edf0f4;
+    background: #f8fafc;
+    padding: 18px;
+    border-radius: 10px;
+}
+
+.comparison-card h2 {
+    font-size: 26px;
+    margin-top: 12px;
+    color: #168b60;
+}
+
+.history-heading {
+    margin-bottom: 20px;
+}
+
+.history-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.analytics-history-table {
+    min-width: 850px;
+    width: 100%;
+}
+
+.analytics-history-table th {
+    white-space: nowrap;
+}
+
+.analytics-history-table td {
+    white-space: nowrap;
+}
+
+@media(max-width: 1000px) {
+    .comparison-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 600px) {
+    .analytics-filter {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .filter-controls {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-controls select,
+    .filter-controls input,
+    .filter-controls button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .comparison-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .comparison-card {
+        padding: 13px;
+    }
+
+    .comparison-card h2 {
+        font-size: 22px;
+    }
+}
