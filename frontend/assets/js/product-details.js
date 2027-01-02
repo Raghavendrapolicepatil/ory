@@ -64,24 +64,11 @@ async function loadProduct(){
 
         }
 
-renderProduct();
-
-renderVariants();
-
-initGallery();
-
-initViewer();
-
-preloadImages();
-
-initPageActions();
+initProductPage();
 
 initCart();
 
-updateBottomPrice();
-
-renderRelatedProducts();
-
+hideLoader();
 
 
 hideLoader();
@@ -2140,73 +2127,29 @@ document
     window.location.href="checkout.html";
 
 });
-// ==========================================
-// FLOATING CART
-// ==========================================
+function initProductPage() {
 
-function refreshFloatingCart(){
+    if (!currentProduct) return;
 
-    const bar = document.getElementById("floatingCartBar");
-    const count = document.getElementById("floating-cart-count");
-    const total = document.getElementById("floating-cart-total");
-
-    if(!bar) return;
-
-    const cart = JSON.parse(localStorage.getItem("cart")) || [];
-
-    if(cart.length===0){
-
-        bar.style.display="none";
-        return;
-
+    // Product View Analytics
+    if (typeof trackEvent === "function") {
+        trackEvent("product_view", {
+            productId: String(currentProduct.id),
+            productName: String(currentProduct.name || "").slice(0, 100),
+            price: Number(currentProduct.price) || 0
+        });
     }
 
-    const items = cart.reduce((sum,item)=>sum+item.qty,0);
-
-    const amount = cart.reduce((sum,item)=>{
-
-        return sum + (item.price * item.qty);
-
-    },0);
-
-    count.textContent = items + " Items";
-
-    total.textContent = "₹" + amount;
-
-    bar.style.display="flex";
-
-}
-
-// ==========================================
-// FINAL INIT
-// ==========================================
-
-function initProductPage(){
-
     renderProduct();
-
     renderVariants();
-
     initGallery();
-
     initViewer();
-
     preloadImages();
-
     initPageActions();
-
-   
-
-    updateBottomPrice();
-
-    renderVariants();
-
-    renderRelatedProducts();
-
     renderCart();
-
+    updateBottomPrice();
+    renderRelatedProducts();
     refreshFloatingCart();
-
 }
 
 //======================================
