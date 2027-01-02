@@ -248,6 +248,98 @@
 
 </div>
 
+
+<!-- Analytics Date Filter -->
+<section class="analytics-filter">
+    <div class="filter-heading">
+        <h3>Analytics Overview</h3>
+        <p>Track customer activity by date.</p>
+    </div>
+
+    <div class="filter-controls">
+        <select id="analyticsPeriod">
+            <option value="today">Today</option>
+            <option value="yesterday">Yesterday</option>
+            <option value="7days">Last 7 Days</option>
+            <option value="30days">Last 30 Days</option>
+            <option value="all">All Time</option>
+            <option value="custom">Custom Date</option>
+        </select>
+
+        <input type="date" id="analyticsDate" hidden>
+
+        <button id="applyFilterBtn">
+            Apply Filter
+        </button>
+    </div>
+</section>
+
+<!-- Previous Day Comparison -->
+<section class="analytics-section">
+    <h3>Daily Performance Comparison</h3>
+
+    <div class="comparison-grid">
+        <div class="comparison-card">
+            <span>Today's Events</span>
+            <h2 id="todayEvents">—</h2>
+        </div>
+
+        <div class="comparison-card">
+            <span>Yesterday's Events</span>
+            <h2 id="yesterdayEvents">—</h2>
+        </div>
+
+        <div class="comparison-card">
+            <span>Today's Orders</span>
+            <h2 id="todayOrders">—</h2>
+        </div>
+
+        <div class="comparison-card">
+            <span>Yesterday's Orders</span>
+            <h2 id="yesterdayOrders">—</h2>
+        </div>
+    </div>
+</section>
+
+<!-- Daily Analytics History -->
+<section class="analytics-section">
+    <div class="history-heading">
+        <div>
+            <h3>Daily Analytics History</h3>
+            <p>Previously recorded customer activity.</p>
+        </div>
+
+        <button id="historyRefreshBtn">
+            <i class="ri-refresh-line"></i>
+            Refresh History
+        </button>
+    </div>
+
+    <div class="history-table-wrapper">
+        <table class="analytics-history-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Events</th>
+                    <th>Sessions</th>
+                    <th>Product Views</th>
+                    <th>Add to Cart</th>
+                    <th>Checkout</th>
+                    <th>Orders</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="analyticsHistoryBody">
+                <tr>
+                    <td colspan="8">Loading daily reports...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+
 <script src="../assets/js/admin-analytics.js"></script>
 
 </body>
