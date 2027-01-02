@@ -4,19 +4,16 @@ const ANALYTICS_URL =
 
 const token = localStorage.getItem("token");
 
-let admin = null;
-
-try {
-    admin = JSON.parse(localStorage.getItem("admin") || "null");
-} catch (error) {
-    admin = null;
-}
-
-// Admin Protection
-
-
 function formatNumber(value) {
     return (Number(value) || 0).toLocaleString("en-IN");
+}
+
+function setText(id, value) {
+    const element = document.getElementById(id);
+
+    if (element) {
+        element.textContent = value;
+    }
 }
 
 function updateAnalytics(data) {
@@ -31,49 +28,125 @@ function updateAnalytics(data) {
     };
 
     Object.entries(values).forEach(([id, value]) => {
-        const element = document.getElementById(id);
-
-        if (element) {
-            element.textContent = formatNumber(value);
-        }
+        setText(id, formatNumber(value));
     });
 
-    document.getElementById("journeyViews").textContent =
-        formatNumber(data.productViews);
+    setText("journeyViews", formatNumber(data.productViews));
+    setText("journeyCart", formatNumber(data.addToCart));
+    setText("journeyCheckout", formatNumber(data.checkoutStarted));
+    setText("journeyOrders", formatNumber(data.orderSuccess));
 
-    document.getElementById("journeyCart").textContent =
-        formatNumber(data.addToCart);
+    setText("checkoutFailedSmall", formatNumber(data.checkoutFailed));
+    setText("ordersSmall", formatNumber(data.orderSuccess));
 
-    document.getElementById("journeyCheckout").textContent =
-        formatNumber(data.checkoutStarted);
+    setText("lastUpdated", new Date().toLocaleString("en-IN", {
+        timeZone: "Asia/Kolkata"
+    }));
 
-    document.getElementById("journeyOrders").textContent =
-        formatNumber(data.orderSuccess);
+    // Today vs Yesterday
+    setText("todayEvents", formatNumber(data.today?.totalEvents));
+    setText("yesterdayEvents", formatNumber(data.yesterday?.totalEvents));
 
-    document.getElementById("checkoutFailedSmall").textContent =
-        formatNumber(data.checkoutFailed);
+    setText("todayOrders", formatNumber(data.today?.orderSuccess));
+    setText("yesterdayOrders", formatNumber(data.yesterday?.orderSuccess));
 
-    document.getElementById("ordersSmall").textContent =
-        formatNumber(data.orderSuccess);
+    // Daily history
+    updateHistory(data.dailyHistory || []);
+}
 
-    document.getElementById("lastUpdated").textContent =
-        new Date().toLocaleString("en-IN");
+function updateHistory(history) {
+    const tbody = document.getElementById("analyticsHistoryBody");
+
+    if (!tbody) return;
+
+    tbody.innerHTML = "";
+
+    if (!history.length) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="5" style="text-align:center;padding:20px;">
+                    No analytics history available
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    history.forEach(day => {
+        const row = document.createElement("tr");
+
+        const dateCell = document.createElement("td");
+        const eventsCell = document.createElement("td");
+        const viewsCell = document.createElement("td");
+        const cartCell = document.createElement("td");
+        const ordersCell = document.createElement("td");
+
+        dateCell.textContent = day._id || "-";
+        eventsCell.textContent = formatNumber(day.totalEvents);
+        viewsCell.textContent = formatNumber(day.productViews);
+        cartCell.textContent = formatNumber(day.addToCart);
+        ordersCell.textContent = formatNumber(day.orderSuccess);
+
+        row.append(
+            dateCell,
+            eventsCell,
+            viewsCell,
+            cartCell,
+            ordersCell
+        );
+
+        tbody.appendChild(row);
+    });
+}
+
+function showError(message) {
+    const errorBox = document.getElementById("errorMessage");
+
+    if (!errorBox) return;
+
+    errorBox.textContent = message;
+    errorBox.hidden = false;
 }
 
 async function loadAnalytics() {
     const button = document.getElementById("refreshBtn");
     const errorBox = document.getElementById("errorMessage");
 
-    button.disabled = true;
-    button.innerHTML = '<i class="ri-loader-4-line"></i> Loading...';
-    errorBox.hidden = true;
+    const periodElement = document.getElementById("analyticsPeriod");
+    const dateElement = document.getElementById("analyticsDate");
+
+    const period = periodElement?.value || "today";
+    const selectedDate = dateElement?.value || "";
+
+    if (period === "custom" && !selectedDate) {
+        showError("Please select a date first.");
+        return;
+    }
+
+    if (button) {
+        button.disabled = true;
+        button.textContent = "Loading...";
+    }
+
+    if (errorBox) {
+        errorBox.hidden = true;
+    }
 
     try {
-        const response = await fetch(ANALYTICS_URL, {
-            headers: {
-                Authorization: `Bearer ${token}`
+        const params = new URLSearchParams({ period });
+
+        if (period === "custom") {
+            params.set("date", selectedDate);
+        }
+
+        const response = await fetch(
+            `${ANALYTICS_URL}?${params.toString()}`,
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
             }
-        });
+        );
 
         const data = await response.json();
 
@@ -94,17 +167,44 @@ async function loadAnalytics() {
 
     } catch (error) {
         console.error("Analytics Error:", error);
-
-        errorBox.textContent = error.message;
-        errorBox.hidden = false;
+        showError(error.message);
 
     } finally {
-        button.disabled = false;
-        button.innerHTML = '<i class="ri-refresh-line"></i> Refresh';
+        if (button) {
+            button.disabled = false;
+            button.textContent = "Refresh";
+        }
     }
 }
 
-document.getElementById("refreshBtn")
-    .addEventListener("click", loadAnalytics);
+// Apply filter
+document.getElementById("applyFilterBtn")
+    ?.addEventListener("click", loadAnalytics);
 
+// Refresh overview
+document.getElementById("refreshBtn")
+    ?.addEventListener("click", loadAnalytics);
+
+// Refresh history
+document.getElementById("historyRefreshBtn")
+    ?.addEventListener("click", loadAnalytics);
+
+// Show custom date input only for custom period
+const periodElement = document.getElementById("analyticsPeriod");
+const dateElement = document.getElementById("analyticsDate");
+
+function updateDateInput() {
+    if (!periodElement || !dateElement) return;
+
+    const isCustom = periodElement.value === "custom";
+
+    dateElement.style.display = isCustom ? "block" : "none";
+    dateElement.disabled = !isCustom;
+}
+
+periodElement?.addEventListener("change", updateDateInput);
+
+updateDateInput();
+
+// Initial load
 loadAnalytics();
